@@ -96,8 +96,14 @@ main{padding:28px 0 60px}
 .chip.ok{background:var(--ok-soft);color:var(--ok)}
 .chip.warn{background:var(--warn-soft);color:hsl(36 80% 32%)}
 .chip.bad{background:var(--bad-soft);color:var(--bad)}
-input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;outline:none;transition:border .2s,box-shadow .2s}
-input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 4px hsl(174 62% 28%/.12)}
+input[type=text],input[type=password],textarea,select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;outline:none;transition:border .2s,box-shadow .2s}
+input[type=text]:focus,input[type=password]:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 4px hsl(174 62% 28%/.12)}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,border .2s,color .2s;white-space:nowrap}
+.sync-pill:hover{background:var(--surface-2);color:var(--ink)}
+.sync-pill svg{width:14px;height:14px;flex:none}
+.sync-pill.ok{border-color:hsl(150 40% 78%);background:var(--ok-soft);color:var(--ok)}
+.sync-pill.err{border-color:hsl(356 60% 82%);background:var(--bad-soft);color:var(--bad)}
+@media (max-width:720px){.sync-pill{margin-left:auto}}
 label.field{display:block;font-weight:600;font-size:13.5px;color:var(--ink-2)}
 label.field>*{margin-top:6px}
 .bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
@@ -320,6 +326,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
       <span>SpeakUp IT<small>90-day speaking coach</small></span>
     </a>
     <nav class="nav" id="nav"></nav>
+    <button class="sync-pill hidden" id="sync-pill" title="點擊立即同步"></button>
   </div>
 </header>
 <main><div class="wrap" id="view"></div></main>
@@ -478,10 +485,21 @@ const TOTAL=84;
 
 /* ========== state ========== */
 const KEY="speakup-it-v1";
-const defState=()=>({name:"",level:0,accent:"en-US",rateAdj:0,showZh:true,startDate:null,assessments:[],days:{},records:[],phrase:{}});
+const SYNC_KEY="speakup-it-sync-v1";
+const GIST_FILE="speakup-it-progress.json";
+const GIST_DESC="SpeakUp IT 個人學習進度（自動同步，請勿刪除）";
+const defState=()=>({name:"",level:0,accent:"en-US",rateAdj:0,showZh:true,startDate:null,assessments:[],days:{},records:[],phrase:{},updatedAt:0});
 let S=load();
+let SY=loadSync();
 function load(){try{return Object.assign(defState(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return defState()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadSync(){try{return Object.assign({token:"",gistId:"",user:"",lastSync:0},JSON.parse(localStorage.getItem(SYNC_KEY))||{})}catch(e){return{token:"",gistId:"",user:"",lastSync:0}}}
+function saveSync(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(SY))}catch(e){}}
+let syncDirty=false,syncTimer=null,syncBusy=false,syncState="idle",syncErr="";
+function save(skipSync){
+  S.updatedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(SY.token){syncDirty=true;if(!skipSync)scheduleSync()}
+}
 const ymd=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const nm=()=>S.name||"Alex";
 const F=s=>String(s).replaceAll("{N}",nm());
@@ -509,9 +527,135 @@ const IC={
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
- redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+ redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+ cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
 };
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+
+/* ========== private github gist sync ========== */
+function fmtTime(ts){if(!ts)return"從未";const d=new Date(ts);return ymd(d)+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function updateSyncUI(){
+  const p=$("#sync-pill");if(!p)return;
+  if(!SY.token){p.classList.add("hidden");return}
+  p.classList.remove("hidden","ok","err");
+  if(syncState==="syncing"){p.innerHTML=icon("cloud")+"<span>同步中…</span>"}
+  else if(syncState==="err"){p.classList.add("err");p.innerHTML=icon("cloud")+"<span>同步失敗</span>"}
+  else{p.classList.add("ok");p.innerHTML=icon("cloud")+"<span>已同步</span>"}
+  const st=$("#st-sync-status");if(st)st.textContent=syncState==="syncing"?"同步中…":syncState==="err"?("同步失敗："+syncErr):("已連接"+(SY.user?"（@"+SY.user+"）":"")+" · 上次同步："+fmtTime(SY.lastSync));
+}
+function mergeState(a,b){
+  if(!b||typeof b!=="object")return a;
+  const la=a.updatedAt||0,lb=b.updatedAt||0;
+  const newer=lb>la?b:a,older=lb>la?a:b;
+  const days={};
+  const dKeys=new Set([...Object.keys(a.days||{}),...Object.keys(b.days||{})]);
+  dKeys.forEach(k=>{
+    const da=(a.days||{})[k],db=(b.days||{})[k];
+    if(!da){days[k]=db;return}
+    if(!db){days[k]=da;return}
+    const steps=Object.assign({},older.days&&older.days[k]&&older.days[k].steps||{},newer.days&&newer.days[k]&&newer.days[k].steps||{});
+    Object.keys(da.steps||{}).forEach(s=>{if(da.steps[s])steps[s]=true});
+    Object.keys(db.steps||{}).forEach(s=>{if(db.steps[s])steps[s]=true});
+    days[k]={
+      steps,
+      done:!!(da.done||db.done),
+      secs:Math.max(da.secs||0,db.secs||0),
+      conf:(newer.days&&newer.days[k]&&newer.days[k].conf)||(older.days&&older.days[k]&&older.days[k].conf)||undefined,
+      note:(newer.days&&newer.days[k]&&newer.days[k].note)||(older.days&&older.days[k]&&older.days[k].note)||"",
+      date:[da.date,db.date].filter(Boolean).sort()[0]||undefined
+    };
+  });
+  const recMap=new Map();
+  [...(a.records||[]),...(b.records||[])].forEach(r=>{if(r)recMap.set(r.ts||JSON.stringify(r),r)});
+  const records=[...recMap.values()].sort((x,y)=>(x.ts||0)-(y.ts||0)).slice(-500);
+  const assMap=new Map();
+  [...(a.assessments||[]),...(b.assessments||[])].forEach(x=>{if(x)assMap.set(`${x.date}|${x.score}|${x.level}|${x.correct}`,x)});
+  const assessments=[...assMap.values()].sort((x,y)=>String(x.date).localeCompare(String(y.date)));
+  const phrase=Object.assign({},a.phrase||{});
+  Object.entries(b.phrase||{}).forEach(([k,v])=>{phrase[k]=Math.max(phrase[k]||0,v||0)});
+  const startDate=[a.startDate,b.startDate].filter(Boolean).sort()[0]||null;
+  return Object.assign(defState(),{
+    name:newer.name||older.name||"",
+    level:newer.level||older.level||0,
+    accent:newer.accent||older.accent||"en-US",
+    rateAdj:newer.updatedAt!=null?(newer.rateAdj??0):(older.rateAdj??0),
+    showZh:newer.showZh!=null?newer.showZh:older.showZh,
+    startDate,assessments,days,records,phrase,
+    updatedAt:Math.max(la,lb,Date.now())
+  });
+}
+async function ghReq(path,opt={}){
+  const tok=opt.token||SY.token;
+  const res=await fetch("https://api.github.com"+path,{
+    method:opt.method||"GET",
+    headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+tok,"Content-Type":"application/json"},
+    body:opt.body?JSON.stringify(opt.body):undefined,
+    cache:"no-store"
+  });
+  if(res.status===401)throw new Error("Token 無效或已過期，請檢查並重新輸入。");
+  if(res.status===403)throw new Error("Token 權限不足，請確認已勾選 gist 權限。");
+  if(!res.ok){const e=new Error("GitHub API 錯誤（HTTP "+res.status+"）");e.status=res.status;throw e}
+  return res.json();
+}
+async function readGistState(gist){
+  const f=gist&&gist.files&&gist.files[GIST_FILE];
+  if(!f)return null;
+  let txt=f.content;
+  if(f.truncated&&f.raw_url){const r=await fetch(f.raw_url,{cache:"no-store"});txt=await r.text()}
+  try{const d=JSON.parse(txt);return d&&typeof d==="object"&&"days" in d?d:null}catch(e){return null}
+}
+async function syncNow(opt={}){
+  const tok=(opt.token||SY.token||"").trim();
+  if(!tok||syncBusy)return false;
+  syncBusy=true;syncState="syncing";syncErr="";updateSyncUI();
+  try{
+    let gist=null;
+    if(SY.gistId&&!opt.token){
+      try{gist=await ghReq("/gists/"+SY.gistId,{token:tok})}
+      catch(e){if(e.status===404){SY.gistId="";saveSync()}else throw e}
+    }
+    if(!gist){
+      const list=await ghReq("/gists?per_page=100",{token:tok});
+      const found=Array.isArray(list)&&list.find(g=>g.files&&g.files[GIST_FILE]);
+      if(found)gist=await ghReq("/gists/"+found.id,{token:tok});
+    }
+    const before=JSON.stringify(S);
+    if(gist){
+      SY.gistId=gist.id;
+      if(gist.owner&&gist.owner.login)SY.user=gist.owner.login;
+      if(!opt.forceOverwrite){
+        const remote=await readGistState(gist);
+        if(remote){S=mergeState(S,remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+      }
+      await ghReq("/gists/"+SY.gistId,{token:tok,method:"PATCH",body:{description:GIST_DESC,files:{[GIST_FILE]:{content:JSON.stringify(S)}}}});
+    }else{
+      const created=await ghReq("/gists",{token:tok,method:"POST",body:{description:GIST_DESC,public:false,files:{[GIST_FILE]:{content:JSON.stringify(S)}}}});
+      SY.gistId=created.id;
+      if(created.owner&&created.owner.login)SY.user=created.owner.login;
+    }
+    SY.token=tok;SY.lastSync=Date.now();saveSync();
+    syncDirty=false;syncState="ok";updateSyncUI();
+    if(opt.manual)toast("同步完成 ☁️");
+    if(JSON.stringify(S)!==before&&(opt.rerender!==false)&&!activeSession){route()}
+    return true;
+  }catch(e){
+    syncState="err";syncErr=e.message||"網絡錯誤";updateSyncUI();
+    if(opt.manual||opt.token)toast("同步失敗："+syncErr);
+    return false;
+  }finally{syncBusy=false}
+}
+function scheduleSync(){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>{if(SY.token&&syncDirty)syncNow()},2500);
+}
+function disconnectSync(){
+  clearTimeout(syncTimer);
+  SY={token:"",gistId:"",user:"",lastSync:0};saveSync();
+  syncDirty=false;syncState="idle";syncErr="";updateSyncUI();
+  toast("已中斷雲端同步（本地進度保留）");
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&SY.token&&syncDirty&&!syncBusy)syncNow({rerender:false})});
+$("#sync-pill").onclick=()=>syncNow({manual:true});
 
 /* ========== speech ========== */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -641,14 +785,27 @@ function viewWelcome(V){
     <div class="row" style="margin-top:20px">
       <button class="btn btn-pri btn-lg" id="w-start">開始程度評估 ${icon("right")}</button>
       <button class="btn btn-ghost" id="w-skip">跳過，自己揀程度</button>
+      <button class="btn btn-ghost" id="w-sync-tg">${icon("cloud")} 還原雲端進度</button>
     </div>
     <div id="w-levels" class="hidden"><div class="lv-pick">${[1,2,3].map(l=>`<button data-l="${l}" id="w-lv-${l}"><b>${LV[l].name}</b><span>${LV[l].cefr} · ${LV[l].desc}</span></button>`).join("")}</div></div>
+    <div id="w-sync" class="hidden" style="margin-top:16px;padding:16px;border-radius:14px;background:var(--surface-2)">
+      <b style="font-size:14.5px">連接私人 GitHub Gist 還原進度</b>
+      <p class="muted" style="font-size:13px;margin:4px 0 10px">貼入你喺另一部機用緊嘅 GitHub Token（只存喺呢部機瀏覽器），就會自動下載你嘅進度。</p>
+      <div class="row"><input type="password" id="w-tok" placeholder="ghp_... 或 github_pat_..." style="flex:1;min-width:220px"><button class="btn btn-pri" id="w-sync-go">連接並還原</button></div>
+    </div>
   </div>
-  ${!SR?`<div class="notice">${icon("info")}<div>你而家用緊嘅瀏覽器唔支援語音辨識，部分評分功能會用唔到。建議用<b>電腦版 Chrome 或 Edge</b>打開，練習效果最好。</div></div>`:`<div class="notice info">${icon("info")}<div>練習時會用到咪高峰同語音辨識（建議用 Chrome / Edge 並戴耳機）。所有進度只會儲存喺你部機嘅瀏覽器。</div></div>`}
+  ${!SR?`<div class="notice">${icon("info")}<div>你而家用緊嘅瀏覽器唔支援語音辨識，部分評分功能會用唔到。建議用<b>電腦版 Chrome 或 Edge</b>打開，練習效果最好。</div></div>`:`<div class="notice info">${icon("info")}<div>練習時會用到咪高峰同語音辨識（建議用 Chrome / Edge 並戴耳機）。進度預設儲存喺本地瀏覽器，亦可喺「設定」開啟個人跨裝置雲端同步。</div></div>`}
   </section>`;
   const setName=()=>{S.name=$("#w-name").value.trim();save()};
   $("#w-start").onclick=()=>{setName();location.hash="#/assess"};
   $("#w-skip").onclick=()=>$("#w-levels").classList.toggle("hidden");
+  $("#w-sync-tg").onclick=()=>$("#w-sync").classList.toggle("hidden");
+  $("#w-sync-go").onclick=async()=>{
+    const tok=$("#w-tok").value.trim();
+    if(!tok){toast("請貼入 GitHub Token");return}
+    const ok=await syncNow({token:tok,manual:true});
+    if(ok&&S.level){location.hash="#/today";route()}
+  };
   $$("#w-levels button").forEach(b=>b.onclick=()=>{setName();S.level=+b.dataset.l;S.startDate=S.startDate||ymd();save();location.hash="#/today";route()});
 }
 
@@ -758,7 +915,7 @@ function viewDay(V,n){
   const i=dayInfo(n),D=dayState(n),lv=LV[S.level];
   const steps=i.type==="roleplay"?3:3;
   const doneSteps=()=>Object.keys(D.steps).filter(k=>D.steps[k]).length;
-  dayTimer=setInterval(()=>{if(document.visibilityState==="visible"&&(D.secs||0)<3600){D.secs=(D.secs||0)+5;save()}},5000);
+  dayTimer=setInterval(()=>{if(document.visibilityState==="visible"&&(D.secs||0)<3600){D.secs=(D.secs||0)+5;save(true)}},5000);
   const est=i.type==="lesson"?"15–20":i.type==="roleplay"?"15–25":"15–20";
   V.innerHTML=`
   <div class="day-nav"><a class="btn btn-ghost btn-sm" href="#/day/${n-1}" ${n<=1?'style="visibility:hidden"':""}>${icon("left")} Day ${n-1}</a>
@@ -1044,7 +1201,29 @@ function viewSettings(V){
       <label class="field" style="margin-top:14px">語速微調：<span id="st-rv">${(+S.rateAdj>=0?"+":"")+(+S.rateAdj).toFixed(2)}</span><input type="range" id="st-rate" min="-0.3" max="0.3" step="0.05" value="${S.rateAdj}" style="width:100%;accent-color:hsl(174 62% 28%)"></label>
       <div class="row" style="margin-top:10px"><button class="btn btn-sm" id="st-test">${icon("play")} 試聽</button><span class="faint" style="font-size:12.5px">${SR?"✓ 支援語音辨識":"✗ 唔支援語音辨識（建議用 Chrome/Edge）"}</span></div></div>
   </div>
-  <div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-bottom:6px">數據</h2><p class="muted" style="font-size:14px">進度只儲存喺呢部裝置。換電腦/手機前可以匯出，再喺新裝置匯入。</p>
+  <div class="card" style="margin-top:16px">
+    <div class="sec-t"><h2 style="font-size:17px">跨裝置雲端同步（私人 GitHub Gist）</h2><span class="chip ${SY.token?"ok":""}">${SY.token?"已啟用":"未啟用"}</span></div>
+    <p class="muted" style="font-size:14px;margin-top:6px">只供你自己使用：進度會自動儲存喺你個人帳號嘅<b>私人 Secret Gist</b>（<code>speakup-it-progress.json</code>）。Token 只存喺你部機瀏覽器，唔會公開，亦唔會包含喺匯出備份內。</p>
+    ${SY.token?`
+      <p class="faint" id="st-sync-status" style="font-size:13px;margin-top:10px">已連接${SY.user?"（@"+esc(SY.user)+"）":""} · 上次同步：${fmtTime(SY.lastSync)}</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-pri btn-sm" id="st-sync-now">${icon("cloud")} 立即同步</button>
+        <button class="btn btn-sm btn-ghost" id="st-sync-off" style="color:var(--bad)">中斷連接</button>
+      </div>
+      <p class="faint" style="font-size:12.5px;margin-top:10px">喺手機或另一部電腦打開呢個網站，貼入<b>同一條 Token</b> 就會自動同步同合併進度。</p>
+    `:`
+      <ol class="muted" style="font-size:13.5px;margin:10px 0 12px;padding-left:18px;line-height:1.8">
+        <li>打開 <a href="https://github.com/settings/tokens/new?scopes=gist&description=SpeakUp%20IT%20Sync" target="_blank" rel="noopener">GitHub 建立 Token 頁面</a>（已預設只勾選 <code>gist</code> 權限，建議揀 <b>No expiration</b>），撳 <b>Generate token</b>。</li>
+        <li>複製條 <code>ghp_...</code> Token 貼落下面，撳「連接並同步」。</li>
+        <li>喺第二部裝置重複貼入同一條 Token 即可自動雙向同步。</li>
+      </ol>
+      <div class="row">
+        <input type="password" id="st-sync-tok" placeholder="貼入 GitHub Token（ghp_...）" style="flex:1;min-width:220px">
+        <button class="btn btn-pri btn-sm" id="st-sync-conn">${icon("cloud")} 連接並同步</button>
+      </div>
+    `}
+  </div>
+  <div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-bottom:6px">本地數據備份</h2><p class="muted" style="font-size:14px">你亦可以隨時手動匯出或匯入 JSON 備份檔案。</p>
     <div class="row" style="margin-top:14px"><button class="btn btn-sm" id="st-exp">匯出備份</button><label class="btn btn-sm" for="st-imp">匯入備份</label><input type="file" id="st-imp" accept="application/json" class="hidden"><button class="btn btn-sm btn-ghost" id="st-reset" style="color:var(--bad)">重設所有進度</button></div></div>
   <div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-bottom:8px">使用貼士</h2>
     <ul class="muted" style="font-size:14px;margin:0;padding-left:18px;line-height:1.9">
@@ -1059,12 +1238,25 @@ function viewSettings(V){
   $("#st-accent").onchange=e=>{S.accent=e.target.value;save()};
   $("#st-rate").oninput=e=>{S.rateAdj=+e.target.value;save();$("#st-rv").textContent=(S.rateAdj>=0?"+":"")+S.rateAdj.toFixed(2)};
   $("#st-test").onclick=()=>speak("Hi, I'm "+nm()+". Let's touch base after the meeting.");
+  if(SY.token){
+    $("#st-sync-now").onclick=()=>syncNow({manual:true});
+    $("#st-sync-off").onclick=()=>{if(confirm("確定中斷雲端同步？本地進度會保留。")){disconnectSync();route()}};
+  }else{
+    $("#st-sync-conn").onclick=async()=>{
+      const tok=$("#st-sync-tok").value.trim();
+      if(!tok){toast("請先貼入 GitHub Token");return}
+      const ok=await syncNow({token:tok,manual:true});
+      if(ok)route();
+    };
+  }
   $("#st-exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="speakup-it-backup-"+ymd()+".json";a.click()};
   $("#st-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object"||!("days" in d))throw 0;S=Object.assign(defState(),d);save();toast("匯入成功");route()}catch(x){toast("檔案格式唔啱")}})};
-  $("#st-reset").onclick=()=>{if(confirm("確定刪除所有進度？呢個動作冇得還原。")){S=defState();save();location.hash="#/";route()}};
+  $("#st-reset").onclick=async()=>{if(confirm(SY.token?"確定刪除所有進度？（會同時清空雲端 Gist 進度，冇得還原。）":"確定刪除所有進度？呢個動作冇得還原。")){S=defState();save(true);if(SY.token)await syncNow({forceOverwrite:true,rerender:false});location.hash="#/";route()}};
 }
 
 route();
+updateSyncUI();
+if(SY.token)syncNow();
 </script>
 </body>
 </html>
