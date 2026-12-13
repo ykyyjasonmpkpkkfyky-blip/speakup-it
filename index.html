@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeakUp IT — 90日職場英文口語訓練</title>
+<meta name="description" content="專為IT人而設的3個月英文口語課程：程度評估、每日15至30分鐘任務、語音跟讀練習同進度記錄。">
+<style>
+body.app{
+  --bg:hsl(40 30% 96%);
+  --surface:#fff;
+  --surface-2:hsl(40 25% 93%);
+  --ink:hsl(200 25% 13%);
+  --ink-2:hsl(200 10% 36%);
+  --ink-3:hsl(200 8% 55%);
+  --line:hsl(40 14% 87%);
+  --pri:hsl(174 62% 28%);
+  --pri-2:hsl(174 60% 21%);
+  --pri-soft:hsl(170 42% 92%);
+  --acc:hsl(20 86% 54%);
+  --acc-soft:hsl(28 90% 93%);
+  --ok:hsl(150 55% 34%);
+  --ok-soft:hsl(145 45% 92%);
+  --warn:hsl(36 92% 44%);
+  --warn-soft:hsl(42 95% 91%);
+  --bad:hsl(356 68% 50%);
+  --bad-soft:hsl(356 80% 95%);
+  --r:18px;
+  --shadow:0 1px 2px hsl(200 30% 20%/.05),0 10px 30px -12px hsl(200 30% 20%/.16);
+  --shadow-lg:0 2px 4px hsl(200 30% 20%/.06),0 30px 60px -20px hsl(200 30% 20%/.28);
+  --font:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  background:
+    radial-gradient(1100px 520px at -5% -10%,hsl(172 48% 88%/.75),transparent 60%),
+    radial-gradient(900px 480px at 110% 0%,hsl(28 92% 90%/.7),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:var(--pri)}
+.hidden{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:hsl(40 30% 96%/.78);border-bottom:1px solid hsl(40 14% 87%/.7)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em;font-size:17px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--pri),var(--pri-2));display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -6px var(--pri)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:550;font-size:14px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav svg{display:none}
+@media (max-width:720px){
+  .top .wrap{height:56px}
+  .nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:hsl(0 0% 100%/.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 10px;border-radius:12px}
+  .nav a.on{background:var(--pri-soft);color:var(--pri-2)}
+  .nav svg{display:block;width:20px;height:20px}
+  main{padding-bottom:90px!important}
+}
+main{padding:28px 0 60px}
+
+/* generic */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;position:relative}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:600;cursor:pointer;background:var(--surface-2);color:var(--ink);transition:transform .15s,background .2s,box-shadow .2s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:hsl(40 20% 89%)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-pri{background:var(--pri);color:#fff;box-shadow:0 8px 18px -10px var(--pri)}
+.btn-pri:hover{background:var(--pri-2)}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 8px 18px -10px var(--acc)}
+.btn-acc:hover{background:hsl(20 80% 47%)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn-lg{padding:15px 26px;font-size:16px;border-radius:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:0;display:inline-grid;place-items:center;background:var(--surface-2);cursor:pointer;color:var(--ink-2);transition:background .2s,color .2s,transform .15s}
+.icon-btn:hover{background:var(--pri-soft);color:var(--pri-2)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn.rec{background:var(--acc);color:#fff;animation:pulse 1.3s infinite}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.chip.pri{background:var(--pri-soft);color:var(--pri-2)}
+.chip.acc{background:var(--acc-soft);color:hsl(20 70% 38%)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.warn{background:var(--warn-soft);color:hsl(36 80% 32%)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;outline:none;transition:border .2s,box-shadow .2s}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 4px hsl(174 62% 28%/.12)}
+label.field{display:block;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+label.field>*{margin-top:6px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pri),hsl(165 55% 40%));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.acc>i{background:linear-gradient(90deg,var(--acc),hsl(36 92% 55%))}
+.fade-in{animation:fadeIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 hsl(20 86% 54%/.5)}70%{box-shadow:0 0 0 14px hsl(20 86% 54%/0)}100%{box-shadow:0 0 0 0 hsl(20 86% 54%/0)}}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--warn-soft);color:hsl(36 70% 26%);font-size:14px}
+.notice.info{background:var(--pri-soft);color:var(--pri-2)}
+.notice svg{flex:none;width:20px;height:20px;margin-top:1px}
+
+/* welcome */
+.welcome{display:grid;gap:22px}
+.hero{padding:44px 40px;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.035em;margin:14px 0 14px;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero .lead{font-size:17px;color:var(--ink-2);max-width:620px}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,hsl(174 55% 80%/.55),transparent 70%);pointer-events:none}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0;padding:0;list-style:none}
+.how li{background:var(--surface-2);border-radius:14px;padding:16px}
+.how b{display:block;font-size:14.5px;margin:6px 0 2px}
+.how span{font-size:13px;color:var(--ink-2)}
+.how .n{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+@media (max-width:640px){.how{grid-template-columns:1fr}.hero{padding:30px 22px}}
+.lv-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.lv-pick button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .2s,border .2s}
+.lv-pick button:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--pri)}
+.lv-pick b{display:block}
+.lv-pick span{font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){.lv-pick{grid-template-columns:1fr}}
+
+/* assessment */
+.assess{max-width:720px;margin:0 auto}
+.assess-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.assess-top .bar{flex:1}
+.q-title{font-size:21px;margin:8px 0 18px;letter-spacing:-.02em}
+.opts{display:grid;gap:10px}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;transition:all .18s;font-size:15px}
+.opt:hover{border-color:var(--pri);background:var(--pri-soft)}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft);box-shadow:0 0 0 3px hsl(174 62% 28%/.15)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.scale button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;cursor:pointer;font-size:12.5px;color:var(--ink-2);transition:all .15s}
+.scale button.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.self-q{padding:16px 0;border-bottom:1px solid var(--line)}
+.self-q:last-child{border:0}
+.readbox{font-size:19px;line-height:1.7;padding:20px;border-radius:14px;background:var(--surface-2);letter-spacing:-.005em}
+.w-ok{color:var(--ok);font-weight:600}
+.w-miss{color:var(--bad);text-decoration:underline wavy hsl(356 68% 50%/.5);text-underline-offset:4px}
+.score-ring{width:150px;height:150px;position:relative;margin:0 auto}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.score-ring .v b{font-size:40px;letter-spacing:-.04em;display:block;line-height:1}
+.breakdown{display:grid;gap:12px;margin:22px 0}
+.breakdown .lbl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+
+/* recorder */
+.rec{display:flex;align-items:center;gap:20px;padding:18px;border-radius:16px;background:var(--surface-2);margin-top:16px}
+.mic{flex:none;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(150deg,var(--pri),var(--pri-2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -10px var(--pri);transition:transform .15s,background .2s}
+.mic:hover{transform:scale(1.04)}
+.mic:active{transform:scale(.95)}
+.mic svg{width:30px;height:30px}
+.mic.on{background:linear-gradient(150deg,var(--acc),hsl(12 80% 48%));animation:pulse 1.3s infinite}
+.rec-meta{flex:1;min-width:0}
+.timer{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.timer small{font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+.rec-meta .bar{margin-top:8px}
+.live{margin-top:12px;min-height:54px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);color:var(--ink-2);font-size:15px}
+.live:empty::before{content:attr(data-ph);color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--surface-2);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--ink-2)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.fb{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.fb li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+.fb li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ok)}
+.fb li.w i{background:var(--warn)}
+.fb li.b i{background:var(--bad)}
+audio{width:100%;height:40px;margin-top:10px}
+
+/* day */
+.day-hero{padding:28px 28px 22px;margin-bottom:18px;background:linear-gradient(160deg,hsl(174 55% 24%),hsl(190 50% 18%));color:#fff;overflow:hidden}
+.day-hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,hsl(28 95% 60%/.35),transparent 70%)}
+.day-hero .eyebrow{color:hsl(170 60% 80%)}
+.day-hero h1{font-size:clamp(24px,4vw,32px);margin:8px 0 4px;letter-spacing:-.03em}
+.day-hero .zh{color:hsl(170 30% 85%);font-size:15px}
+.day-hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.day-hero .chip{background:hsl(0 0% 100%/.14);color:#fff}
+.day-hero .bar{background:hsl(0 0% 100%/.16);margin-top:18px;position:relative;z-index:1}
+.day-hero .bar>i{background:linear-gradient(90deg,hsl(36 95% 62%),hsl(20 90% 60%))}
+.day-nav{display:flex;justify-content:space-between;margin-bottom:14px}
+.steps{display:grid;gap:16px}
+.step{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .3s}
+.step-h{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.step-num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;transition:background .3s}
+.step-num svg{width:18px;height:18px}
+.step.is-done .step-num{background:var(--ok)}
+.step-tt{flex:1;min-width:0}
+.step-tt h3{font-size:16.5px}
+.step-tt p{font-size:13px;color:var(--ink-2)}
+.step-min{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.step-b{padding:20px 22px 22px}
+.phrases{display:grid;gap:10px}
+.phrase{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--surface-2);transition:background .3s}
+.phrase.tried{background:hsl(150 35% 95%)}
+.phrase .idx{width:26px;height:26px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-3)}
+.phrase.tried .idx{background:var(--ok);color:#fff}
+.phrase .en{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.phrase .zh{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.phrase .res{font-size:14px;margin-top:6px}
+.phrase .acts{display:flex;gap:6px}
+@media (max-width:560px){.phrase{grid-template-columns:1fr}.phrase .idx{display:none}}
+.prompt{padding:18px 20px;border-radius:16px;background:var(--acc-soft)}
+.prompt .eyebrow{color:hsl(20 70% 42%)}
+.prompt-en{font-size:18px;font-weight:650;letter-spacing:-.015em;margin:6px 0 4px}
+.prompt-zh{font-size:14px;color:hsl(20 30% 32%)}
+.sample{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--surface);font-size:15px;line-height:1.65}
+.use-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.use-list .chip{background:hsl(0 0% 100%/.7);font-weight:500}
+.use-list .chip.ok{background:var(--ok-soft)}
+.challenge{margin-top:10px;font-size:13.5px;color:hsl(20 50% 30%)}
+.conf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 16px}
+.conf button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 4px;cursor:pointer;font-size:12px;color:var(--ink-2);transition:all .15s}
+.conf button b{display:block;font-size:20px;color:var(--ink)}
+.conf button.sel{background:var(--pri);border-color:var(--pri);color:#fff}
+.conf button.sel b{color:#fff}
+
+/* roleplay */
+.thread{display:grid;gap:12px;margin-top:16px}
+.bubble{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.55;animation:fadeIn .35s both}
+.bubble.them{background:var(--surface-2);border-bottom-left-radius:6px}
+.bubble.me{background:var(--pri);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.bubble.tip{background:var(--acc-soft);margin-left:auto;border-bottom-right-radius:6px;font-size:14px}
+.bubble .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.hint{font-size:13.5px;color:var(--ink-2);padding:0 4px}
+
+/* course */
+.course-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.course-head h1{font-size:28px}
+.weeks{display:grid;gap:12px}
+details.week{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+details.week summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 22px}
+details.week summary::-webkit-details-marker{display:none}
+.wk-n{flex:none;width:46px;height:46px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;font-weight:750;font-size:13px;line-height:1.05;text-align:center;color:var(--ink-2)}
+.wk-n small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.08em}
+.week.cur .wk-n{background:var(--pri);color:#fff}
+.week.done .wk-n{background:var(--ok-soft);color:var(--ok)}
+.wk-t{flex:1;min-width:0}
+.wk-t h3{font-size:16px}
+.wk-t p{font-size:13px;color:var(--ink-2)}
+.dots{display:flex;gap:4px}
+.dots i{width:9px;height:9px;border-radius:3px;background:var(--surface-2)}
+.dots i.d{background:var(--ok)}
+.dots i.c{background:var(--acc)}
+@media (max-width:560px){.dots{display:none}}
+.day-list{border-top:1px solid var(--line);padding:8px}
+.day-row{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .15s}
+.day-row:hover{background:var(--surface-2)}
+.day-row .dn{width:54px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.day-row .tt{flex:1;min-width:0}
+.day-row .tt b{font-weight:600;font-size:14.5px}
+.day-row .tt span{display:block;font-size:12.5px;color:var(--ink-2)}
+.day-row.locked{opacity:.5;pointer-events:none}
+.day-row svg{width:18px;height:18px}
+
+/* progress */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{padding:18px 20px}
+.kpi span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.kpi b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi b small{font-size:14px;color:var(--ink-3);font-weight:600;letter-spacing:0}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.heat{display:grid;grid-template-columns:auto repeat(7,1fr);gap:5px;margin-top:14px;font-size:11px;color:var(--ink-3)}
+.heat a{aspect-ratio:1;border-radius:6px;background:var(--surface-2);display:block;transition:transform .15s}
+.heat a:hover{transform:scale(1.12)}
+.heat a.d1{background:hsl(160 40% 78%)}
+.heat a.d2{background:hsl(165 50% 55%)}
+.heat a.d3{background:var(--pri)}
+.heat a.cur{background:var(--acc)}
+.heat .wl{display:flex;align-items:center;padding-right:6px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:11px;fill:var(--ink-3);font-family:var(--font)}
+.empty{padding:28px;text-align:center;color:var(--ink-3);font-size:14px;background:var(--surface-2);border-radius:14px;margin-top:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.rec-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.rec-item:last-child{border:0}
+.rec-item p{font-size:14px;color:var(--ink-2);margin-top:6px}
+.sec-t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec-t h2{font-size:18px}
+
+/* phrasebook */
+.pb-week{margin-top:22px}
+.pb-week h3{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.pb-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface);box-shadow:0 1px 2px hsl(200 30% 20%/.05);margin-bottom:6px}
+.pb-item .t{flex:1;min-width:0}
+.pb-item .t b{font-weight:600;font-size:14.5px}
+.pb-item .t span{display:block;font-size:12.5px;color:var(--ink-2)}
+
+/* modal & toast */
+.modal{position:fixed;inset:0;z-index:50;background:hsl(200 30% 10%/.45);display:grid;place-items:center;padding:20px;animation:fadeIn .25s both;backdrop-filter:blur(3px)}
+.modal .card{max-width:440px;width:100%;text-align:center;padding:34px 28px;box-shadow:var(--shadow-lg)}
+.modal h2{font-size:26px;margin:10px 0 6px}
+.burst{width:72px;height:72px;border-radius:22px;margin:0 auto;background:linear-gradient(150deg,var(--acc),hsl(36 95% 55%));display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -12px var(--acc)}
+.burst svg{width:36px;height:36px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;box-shadow:var(--shadow-lg);animation:fadeIn .3s both}
+@media (max-width:720px){.toast{bottom:90px}}
+.foot{text-align:center;color:var(--ink-3);font-size:12.5px;margin-top:40px}
+</style>
+</head>
+<body class="app">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/today">
+      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h2l2-5 3 10 3-8 2 3h4"/></svg></span>
+      <span>SpeakUp IT<small>90-day speaking coach</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</header>
+<main><div class="wrap" id="view"></div></main>
+
+<script>
+/* =========================================================
+   CURRICULUM — 12 weeks · 84 days
+   lesson: t(title) z(中文) p[[en,zh]] q(prompt) qz s(sample)
+   ========================================================= */
+const WEEKS = [
+{t:"Introductions & Small Talk",z:"自我介紹與閒聊",g:"建立信心：用英文介紹自己、份工，同埋同外國同事 small talk。",rv:"Introduce yourself to a new team: who you are, what you do in IT, and what you enjoy outside work.",
+d:[
+{t:"Introducing yourself",z:"自我介紹",p:[["Hi, I'm {N}. I work as a systems analyst.","你好，我係{N}，我做系統分析員。"],["I've been in IT for about five years.","我做咗IT大約五年。"],["I mainly look after our internal systems.","我主要負責公司內部系統。"],["Nice to meet you. I've heard a lot about you.","好高興認識你，久仰大名。"]],q:"Introduce yourself: your name, your job, and how long you've worked in IT.",qz:"講你個名、做咩工、做咗IT幾耐。",s:"Hi, I'm {N}. I work as a systems analyst at a logistics company. I've been in IT for about five years, and I mainly look after our internal systems. Nice to meet you!"},
+{t:"Talking about your job",z:"講自己份工",p:[["My role is a mix of development and support.","我嘅工作開發同支援都有。"],["On a typical day, I deal with user requests and system issues.","平時我會處理用家要求同系統問題。"],["I work closely with the business team.","我同業務團隊緊密合作。"],["The best part of my job is solving problems.","我份工最正嘅部分係解決問題。"]],q:"Describe a typical day at work.",qz:"描述你平時返工一日做啲咩。",s:"On a typical day, I start by checking emails and tickets. My role is a mix of development and support, so I usually fix bugs in the morning and join meetings in the afternoon. I work closely with the business team. The best part of my job is solving problems."},
+{t:"Weekend & weather small talk",z:"週末同天氣閒聊",p:[["How was your weekend?","你週末過成點？"],["Not bad, I just took it easy.","唔錯，我只係休息吓。"],["It's freezing today, isn't it?","今日好凍呀，係咪？"],["Did you get up to anything fun?","你有冇做啲好玩嘢？"]],q:"A colleague asks: 'How was your weekend?' Tell them what you did and ask them back.",qz:"同事問你週末點，講你做咗咩，再反問佢。",s:"Not bad, thanks! I just took it easy. On Saturday I went for a walk by the river, and on Sunday I cooked dinner with some friends. How about you? Did you get up to anything fun?"},
+{t:"Keeping a conversation going",z:"延續對話",p:[["Oh really? How did that go?","係咩？結果點呀？"],["That sounds great. Tell me more.","聽落好正，講多啲嚟聽吓。"],["I know what you mean.","我明你意思。"],["Same here. I'm not a morning person either.","我都係，我都唔係早起嗰類人。"]],q:"Your colleague says: 'I just came back from a trip to Japan.' Respond and ask 2–3 follow-up questions.",qz:"同事話啱啱去完日本，回應佢再問2-3條跟進問題。",s:"Oh really? That sounds great! Where did you go? Did you try any good food? I went to Osaka a few years ago and I loved it. How long were you there?"},
+{t:"Hobbies & interests",z:"興趣愛好",p:[["In my free time, I like to go hiking.","得閒我鍾意行山。"],["I'm really into photography these days.","我最近好迷攝影。"],["I've recently started learning to cook.","我最近開始學煮嘢食。"],["What do you usually do to unwind?","你通常點樣放鬆？"]],q:"Talk about your hobbies and why you enjoy them.",qz:"講你嘅興趣同點解鍾意。",s:"In my free time, I like to go hiking. It helps me clear my head after a long week of staring at screens. I'm also really into photography these days, so I usually bring my camera. What do you usually do to unwind?"}
+],
+rp:{t:"Meeting a new colleague",z:"第一日返工，識新同事",turns:[["Hi! You must be the new guy. I'm Sarah from the product team.","打招呼＋自我介紹","Hi Sarah, nice to meet you. I'm {N}. I just joined the IT team as a systems analyst."],["Welcome aboard! So, what kind of work did you do before?","講你之前做咩工","I worked at a bank for five years, mainly supporting their internal systems."],["Nice. Have you settled in OK? Where are you living now?","講住邊、適應成點","Yes, so far so good. I'm living near the city centre, so the commute is pretty easy."],["Great. A few of us grab lunch on Fridays. You should join us!","接受邀請＋道謝","That sounds great, I'd love to. Thanks for asking!"]]}},
+
+{t:"Daily Life Abroad",z:"外國生活日常",g:"搞掂外國生活：買嘢、叫嘢食、搭車、問路、同業主溝通。",rv:"Describe your daily routine living abroad: getting to work, buying food, and dealing with everyday problems.",
+d:[
+{t:"Ordering coffee & food",z:"買咖啡、叫嘢食",p:[["Can I get a flat white, please?","唔該我要杯 flat white。"],["I'll have it to go, please.","外賣，唔該。"],["Could I have it with oat milk?","可唔可以轉燕麥奶？"],["Can I pay by card?","可唔可以碌卡？"]],q:"Order a coffee and a sandwich, and ask for one change (e.g. different milk, no onions).",qz:"叫一杯咖啡同一份三文治，再要求改一樣嘢。",s:"Hi, can I get a large flat white with oat milk, please? And I'll have the chicken sandwich, but could you leave out the onions? I'll have it to go. Can I pay by card?"},
+{t:"Shopping & returns",z:"購物同退貨",p:[["Excuse me, where can I find the cereal?","唔好意思，粟米片喺邊？"],["Do you have this in a larger size?","呢件有冇大一個碼？"],["I'd like to return this, please. I have the receipt.","我想退呢件，我有收據。"],["No bag, thanks. I've brought my own.","唔使袋，我自己有帶。"]],q:"You bought a jacket that's too small. Explain to the shop assistant and ask to exchange it.",qz:"件褸太細，同店員解釋，要求換貨。",s:"Hi, I bought this jacket here last week, but it's a bit too small. I'd like to exchange it, please. Do you have this in a larger size? I have the receipt here."},
+{t:"Getting around",z:"搭車同問路",p:[["Excuse me, how do I get to Central Station?","唔好意思，點去中央車站？"],["Is this the right platform for the airport train?","呢個係咪去機場嘅月台？"],["How long does it take to walk there?","行過去要幾耐？"],["Could you tell me when we get to my stop?","到站可唔可以話我知？"]],q:"Ask a stranger for directions to your office from the station, then repeat the directions back to confirm.",qz:"問路去公司，再複述一次確認。",s:"Excuse me, how do I get to King Street from here? ... OK, so I go straight for two blocks, turn left at the bank, and it's on the right. How long does it take to walk there? Great, thanks so much!"},
+{t:"At a restaurant",z:"餐廳用語",p:[["Could we get a table for two, please?","唔該兩位。"],["What would you recommend?","你有咩推介？"],["I'm allergic to peanuts. Does this dish contain any?","我對花生敏感，呢個有冇花生？"],["Could we get the bill, please?","唔該埋單。"]],q:"Order a meal for you and a friend, and mention one dietary need.",qz:"幫你同朋友點餐，講一個飲食要求。",s:"Hi, could we get a table for two, please? ... What would you recommend? OK, I'll have the steak, medium, and my friend will have the pasta. I'm allergic to peanuts, so does the salad contain any? Thanks."},
+{t:"Appointments & home issues",z:"預約同屋企問題",p:[["I'd like to make an appointment, please.","我想預約。"],["The heater in my flat isn't working.","我屋企個暖爐壞咗。"],["Could you send someone to take a look?","可唔可以派人嚟睇吓？"],["Is there anything available on Thursday morning?","星期四朝早有冇時間？"]],q:"Call your landlord: something in your flat is broken. Explain the problem and arrange a time.",qz:"打俾業主，講屋企有嘢壞咗，約時間維修。",s:"Hi, this is {N} from flat 12B. The heater in my flat isn't working since last night, and it's really cold. Could you send someone to take a look? I'm free on Thursday morning or any time after 6 pm."}
+],
+rp:{t:"At a café",z:"喺咖啡店落單",turns:[["Hi there, what can I get for you?","落單","Hi, can I get a flat white, please?"],["Sure. What size? Small, medium or large?","揀size，可以加要求","Medium, please. And could I have it with oat milk?"],["No problem. Anything else? We've got fresh muffins today.","接受或拒絕","Oh, they look good. I'll take a blueberry muffin, thanks."],["That's eight fifty. Tap whenever you're ready.","俾錢＋道謝","Great, here you go. Thanks, have a good day!"]]}},
+
+{t:"Office Life",z:"辦公室日常",g:"喺辦公室自然溝通：打招呼、求助、幫人、跟進、約時間。",rv:"Describe how you work with your colleagues: how you ask for help, follow up, and plan meetings.",
+d:[
+{t:"Greeting colleagues",z:"同同事打招呼",p:[["Morning! How's it going?","早晨！點呀？"],["Pretty busy, but can't complain.","幾忙，不過都OK。"],["Have you had lunch yet?","你食咗飯未？"],["Have a good evening. See you tomorrow!","祝你有個愉快晚上，聽日見！"]],q:"You meet your manager in the lift on Monday morning. Make small talk for 30–60 seconds.",qz:"星期一朝早喺lift見到老細，傾吓偈。",s:"Morning! How's it going? How was your weekend? ... Mine was good, thanks. Pretty busy week ahead though — we've got the system upgrade on Wednesday. But can't complain!"},
+{t:"Asking for help",z:"向同事求助",p:[["Do you have a minute? I need a hand with something.","你得唔得閒？我想你幫幫手。"],["Sorry to bother you, but could you show me how to access the shared drive?","唔好意思打擾，可唔可以教我點入 shared drive？"],["Who should I talk to about getting server access?","申請 server 權限要搵邊個？"],["Thanks, I really appreciate your help.","多謝，真係好感激你幫手。"]],q:"Ask a colleague for help with a system access problem. Explain what you've already tried.",qz:"請同事幫手解決系統權限問題，講你試過咩。",s:"Hi Tom, do you have a minute? I need a hand with something. I can't access the test server. I've already reset my password and restarted my laptop, but it still says access denied. Who should I talk to about getting access?"},
+{t:"Offering help & taking requests",z:"幫人同接手工作",p:[["Let me know if you need anything.","有咩需要隨時話我知。"],["Sure, I can take a look at it this afternoon.","冇問題，我今日下晝睇吓。"],["I'm tied up right now, but I can get back to you by 3.","我而家好忙，不過三點前覆你。"],["Leave it with me.","交俾我搞。"]],q:"A user asks you to fix their laptop urgently, but you're busy. Respond politely and give them a time.",qz:"用家急住要你整電腦，但你好忙，禮貌回應並俾個時間。",s:"Sorry, I'm tied up with a production issue right now, but I can get back to you by 3. In the meantime, could you try restarting it? If it's still not working, leave it with me and I'll take a look this afternoon."},
+{t:"Following up",z:"跟進事情",p:[["Just following up on the email I sent yesterday.","想跟進吓我琴日send嘅email。"],["Any updates on the ticket?","張 ticket 有冇更新？"],["Just a quick reminder that the deadline is Friday.","提提你 deadline 係星期五。"],["Could you confirm by end of day?","可唔可以今日收工前確認？"]],q:"Leave a voice message following up on a request that's overdue.",qz:"留言跟進一個已經過咗期嘅請求。",s:"Hi Lisa, it's {N} from IT. Just following up on the email I sent yesterday about the user list for the new system. Just a quick reminder that the deadline is Friday. Could you confirm by end of day? Thanks!"},
+{t:"Making plans",z:"約時間",p:[["Are you free for a quick chat later?","你遲啲得唔得閒傾兩句？"],["Does 2 o'clock work for you?","兩點方唔方便？"],["Something came up. Can we push it to tomorrow?","臨時有嘢，可唔可以改聽日？"],["Let's grab a coffee sometime.","得閒一齊飲杯咖啡。"]],q:"Reschedule a meeting with a colleague and suggest two new times.",qz:"同同事改會議時間，建議兩個新時間。",s:"Hi Mark, sorry, something came up with a production issue. Can we push our meeting to tomorrow? Does 10 am work for you? If not, I'm also free at 2 o'clock. Sorry for the short notice!"}
+],
+rp:{t:"Asking your team lead for help",z:"搵 team lead 幫手",turns:[["Hey, what's up?","問佢得唔得閒","Hi Jason, do you have a minute? I need a hand with something."],["Sure, what do you need?","講權限問題","I can't access the production database. I need it to check a user issue."],["Hmm, did you raise a ticket for that?","講你有冇開 ticket","Yes, I raised one yesterday, but nobody has picked it up yet."],["OK, I'll ask the admin to sort it out today.","道謝","Great, thanks. I really appreciate your help."]]}},
+
+{t:"Meetings: Stand-ups & Updates",z:"開會：站會同進度報告",g:"喺會議度開口：開會、報進度、要求澄清、插話、總結。",rv:"Give a full project update as if you're in a weekly meeting: progress, blockers, next steps and action items.",
+d:[
+{t:"Opening a meeting",z:"開始會議",p:[["Hi everyone, can you hear me OK?","大家好，聽唔聽到我？"],["Shall we get started?","我哋開始好唔好？"],["Thanks for joining. Today we're going to go over the project timeline.","多謝出席，今日會講項目時間表。"],["Let's wait a couple more minutes for others to join.","等多兩分鐘其他人。"]],q:"Open a meeting: greet everyone, state the purpose and go through a 3-point agenda.",qz:"開會：打招呼、講目的、講三點議程。",s:"Hi everyone, can you hear me OK? Great, shall we get started? Thanks for joining. Today we're going to go over three things: first, the project timeline; second, the test results; and finally, next steps. It should take about thirty minutes."},
+{t:"Giving a status update",z:"報告進度",p:[["Yesterday I worked on the login module.","我琴日做咗 login module。"],["Today I'm going to focus on testing.","我今日會專注做測試。"],["I'm blocked on the API. I'm waiting for the vendor to respond.","我卡咗喺API，等緊供應商回覆。"],["We're on track to finish by Friday.","我哋進度正常，星期五前做得完。"]],q:"Give a stand-up update: what you did yesterday, what you'll do today, and any blockers.",qz:"站會報告：琴日做咗咩、今日做咩、有咩阻礙。",s:"Yesterday I worked on the login module and fixed two bugs. Today I'm going to focus on testing the password reset. I'm blocked on the API — I'm waiting for the vendor to respond. Other than that, we're on track to finish by Friday."},
+{t:"Asking for clarification",z:"要求澄清",p:[["Sorry, could you say that again?","唔好意思，可唔可以再講一次？"],["What do you mean by real-time?","你講 real-time 係咩意思？"],["Just to make sure I understand, you want the report every Monday, right?","想確認吓，你想每個星期一有份報告，係咪？"],["Could you give me an example?","可唔可以舉個例？"]],q:"A client says: 'We need the system to be more flexible.' Ask clarifying questions.",qz:"客人話系統要更flexible，問清楚佢想點。",s:"Sorry, could you tell me a bit more? What do you mean by flexible? Could you give me an example? Just to make sure I understand, you want to be able to change the approval steps yourselves, right?"},
+{t:"Interrupting politely",z:"禮貌地插話",p:[["Sorry to interrupt, but can I add something?","唔好意思打斷，我可唔可以補充？"],["Building on what Tom said, I think we should also test on mobile.","承接Tom講嘅，我覺得都要測手機版。"],["Can I just jump in here?","我可唔可以插句嘴？"],["Sorry, please go ahead.","唔好意思，你先講。"]],q:"The team is discussing the launch plan. Politely interrupt and add a point about testing.",qz:"大家討論緊上線計劃，禮貌插話補充測試問題。",s:"Sorry to interrupt, but can I add something? Building on what Tom said, I think we should also test on mobile, because around half of our users are on their phones. If we skip it, we might get a lot of complaints after launch."},
+{t:"Closing & action items",z:"總結同分工",p:[["Let's wrap up here.","我哋喺度總結吧。"],["So, to summarise, we agreed on three things.","總結一下，我哋同意咗三樣嘢。"],["I'll send out the meeting notes after the call.","會後我會發會議紀錄。"],["{N} will follow up with the vendor by Wednesday.","{N}會喺星期三前跟進供應商。"]],q:"Close a meeting: summarise the decisions and action items, with owners and dates.",qz:"結束會議：總結決定、行動項目、負責人同日期。",s:"OK, let's wrap up here. So, to summarise, we agreed on three things. First, the go-live date is the 20th. Second, Amy will finish the user guide by Friday. And third, I'll follow up with the vendor by Wednesday. I'll send out the meeting notes after the call. Thanks, everyone!"}
+],
+rp:{t:"Daily stand-up",z:"每日站會",turns:[["Morning all. {N}, do you want to go first?","講琴日做咗咩","Sure. Yesterday I worked on the report export and fixed a bug in the search page."],["Great. And what's the plan for today?","講今日計劃","Today I'm going to focus on testing the export with real data."],["Any blockers?","講一個阻礙","Yes, I'm blocked on the test environment. It's been down since this morning."],["OK, let's take that offline after the stand-up.","同意＋講你會做咩","Sounds good. I'll send you the details right after this."]]}},
+
+{t:"Explaining Tech Simply",z:"用簡單英文解釋技術",g:"同非技術人士講系統：講結構、流程、比喻、數字、方案比較。",rv:"Explain one system you work on to a non-technical manager: what it does, how it works, key numbers, and one improvement you'd suggest.",
+d:[
+{t:"Describing a system",z:"介紹一個系統",p:[["Basically, the system lets users submit requests online.","簡單嚟講，個系統俾用家網上提交申請。"],["It's made up of three main parts.","佢由三個主要部分組成。"],["The front end talks to the back end through an API.","前端透過API同後端溝通。"],["All the data is stored in the cloud.","所有數據都存喺雲端。"]],q:"Explain a system you work on to a non-technical person.",qz:"向非技術人士介紹你負責嘅系統。",s:"Basically, our system lets staff submit leave requests online. It's made up of three main parts: a website, a mobile app, and a back-end server. The apps talk to the server through an API, and all the data is stored in the cloud, so it's safe and always available."},
+{t:"Walking through a process",z:"講解流程",p:[["First, the user logs in. Then, they fill out the form.","首先用家登入，然後填表。"],["Once it's submitted, it goes to the manager for approval.","提交之後，會去經理度審批。"],["If it's rejected, the user gets an email notification.","如果被拒，用家會收到電郵通知。"],["The whole process takes about two minutes.","成個流程大約兩分鐘。"]],q:"Walk through a workflow step by step using first, then, once, if and finally.",qz:"用 first / then / once / if / finally 講一個流程。",s:"First, the user logs in with their staff ID. Then, they fill out the purchase form. Once it's submitted, it goes to their manager for approval. If it's rejected, the user gets an email notification. Finally, approved requests go straight to finance. The whole process takes about two minutes."},
+{t:"Using analogies",z:"用比喻解釋",p:[["Think of it like a library catalogue.","你可以當佢係圖書館目錄咁。"],["In simple terms, it's a backup of your files.","簡單講，就係你啲檔案嘅備份。"],["Without getting too technical, the server ran out of memory.","唔講太技術，即係伺服器記憶體唔夠用。"],["Does that make sense so far?","到目前為止明唔明？"]],q:"Explain 'the cloud', 'an API' or 'a database' using an everyday analogy.",qz:"用日常比喻解釋 cloud / API / database。",s:"Think of an API like a waiter in a restaurant. You don't go into the kitchen yourself. You tell the waiter what you want, the waiter tells the kitchen, and then brings your food back. In simple terms, an API carries requests between two systems. Does that make sense so far?"},
+{t:"Numbers & data",z:"講數字同數據",p:[["The page load time dropped from five seconds to under one.","頁面載入時間由五秒跌到一秒以下。"],["Around eighty percent of users are on mobile.","大約八成用家用手機。"],["The release is scheduled for the fifteenth of March.","發佈日期定咗三月十五號。"],["We have roughly two thousand active users a day.","我哋每日大約有二千個活躍用家。"]],q:"Report some system numbers to your manager: users, uptime, speed and the next release date.",qz:"向經理報告系統數據：用戶量、穩定性、速度、下次發佈日期。",s:"Here are the numbers for this month. We have roughly two thousand active users a day, and around eighty percent of them are on mobile. Uptime was ninety-nine point nine percent. After the upgrade, the page load time dropped from five seconds to under one. The next release is scheduled for the fifteenth of March."},
+{t:"Comparing options",z:"比較方案",p:[["There are two options we could consider.","有兩個方案可以考慮。"],["The main advantage is that it's cheaper.","最大好處係平啲。"],["The downside is that it takes longer to set up.","缺點係要耐啲先設定好。"],["On balance, I'd recommend option B.","整體嚟講，我建議方案B。"]],q:"Compare two solutions (e.g. build vs buy) and give a recommendation.",qz:"比較兩個方案（例如自己寫 vs 買現成），俾建議。",s:"There are two options we could consider. Option A is to build it ourselves. The main advantage is that we can customise everything, but the downside is that it takes about six months. Option B is to buy an off-the-shelf product. It's cheaper and faster to set up. On balance, I'd recommend option B."}
+],
+rp:{t:"Explaining the new system to a client",z:"同客人介紹新系統",turns:[["So, can you tell me what this new system actually does?","簡單介紹","Sure. Basically, it lets your staff submit and track requests online, instead of using email."],["And how will my team use it day to day?","講流程","First, they log in. Then they fill out a short form. Once it's submitted, it goes to the manager for approval."],["Sorry, what's an API? I'm not technical.","用比喻解釋","No problem. Think of it like a messenger that carries information between two systems."],["Got it. And is our data safe?","安撫＋解釋保安","Yes, all the data is encrypted and stored in the cloud, and we back it up every day."]]}},
+
+{t:"Requirements Gathering",z:"同客人收集需求",g:"同客人/用家傾 requirement：開放式問題、複述確認、深入追問、排優先、管理期望。",rv:"Imagine a client wants a new system. Explain how you'd run the first requirements meeting and what questions you'd ask.",
+d:[
+{t:"Asking open questions",z:"問開放式問題",p:[["Could you walk me through your current process?","可唔可以講吓你哋而家嘅流程？"],["What are the main pain points right now?","而家最大嘅痛點係咩？"],["Who will be using the system?","邊啲人會用個系統？"],["What does success look like for you?","對你嚟講點樣先算成功？"]],q:"Start a requirements meeting: ask 4 open questions to understand the client's needs.",qz:"開始需求會議，問四條開放式問題了解客人需要。",s:"Thanks for your time today. To start, could you walk me through your current process? ... What are the main pain points right now? And who will be using the system day to day? Finally, what does success look like for you in six months?"},
+{t:"Paraphrasing & confirming",z:"複述同確認",p:[["So what you're saying is the approval process is too slow.","即係話審批流程太慢。"],["Let me just recap what I've heard.","等我總結吓我聽到嘅嘢。"],["Correct me if I'm wrong, but you need this before the audit.","如果我講錯請指正，你哋要喺審計前完成？"],["Have I missed anything?","我有冇漏咗啲咩？"]],q:"Paraphrase a client's requirements back to them and confirm.",qz:"複述客人需求並確認。",s:"Let me just recap what I've heard. So what you're saying is the approval process is too slow because everything is done by email. You'd like managers to approve on their phones, and correct me if I'm wrong, but you need this before the audit in June. Have I missed anything?"},
+{t:"Digging deeper",z:"深入追問",p:[["Can you tell me more about that?","可唔可以講多啲？"],["How often does that happen?","呢個情況幾耐發生一次？"],["What happens if the manager is on leave?","如果經理放假會點？"],["Why is that important for your team?","點解呢點對你團隊咁重要？"]],q:"A client says: 'Our reports are a nightmare.' Ask follow-up questions to find the root cause.",qz:"客人話「啲報表好惡夢」，追問搵出根本原因。",s:"I see. Can you tell me more about that? Which reports are the most difficult? How often do you need to create them? And how long does it take each time? What happens if the numbers are wrong? Why is that important for your team?"},
+{t:"Priorities & scope",z:"排優先同範圍",p:[["Which of these is a must-have, and which is a nice-to-have?","邊啲係必須，邊啲係有就好？"],["If we could only deliver one feature first, which would it be?","如果只可以先做一個功能，你揀邊個？"],["That's a great idea, but it's outside the current scope.","好主意，但唔喺今次範圍內。"],["We could add it in phase two.","我哋可以放喺第二期做。"]],q:"Help a client prioritise a list of five features they want.",qz:"幫客人將五個功能排優先次序。",s:"Thanks, that's a really useful list. Which of these is a must-have, and which is a nice-to-have? If we could only deliver one feature first, which would it be? ... OK, the mobile app is a great idea, but it's outside the current scope. We could add it in phase two."},
+{t:"Managing expectations",z:"管理期望同下一步",p:[["I'll need to check with the team and get back to you.","我要同團隊確認再覆你。"],["I can't promise that, but I'll see what we can do.","我唔可以保證，但會盡量試吓。"],["Realistically, we're looking at about six weeks.","實際啲講，大約要六個星期。"],["I'll put together a draft and send it over by Friday.","我會整份草稿，星期五前send俾你。"]],q:"End the requirements meeting: summarise, set realistic expectations and agree next steps.",qz:"結束需求會議：總結、設定合理期望、講下一步。",s:"Thanks, this has been really helpful. Just to summarise, the priority is the online approval flow. Realistically, we're looking at about six weeks for that. The reporting part — I can't promise that, but I'll check with the team and get back to you. I'll put together a draft and send it over by Friday."}
+],
+rp:{t:"Requirements meeting with HR",z:"同HR經理傾新系統需求",turns:[["Thanks for coming. We really need a better leave system.","問佢而家嘅流程","Thanks for having me. Could you walk me through your current process?"],["Right now everything is on paper and email. It's a mess.","追問痛點","I see. What are the main pain points? How long does an approval usually take?"],["And we need it by next month. Mobile app, reports, everything!","排優先＋管理期望","I understand. Realistically, we can't do everything in a month. Which features are must-haves?"],["OK, so what happens next?","講下一步","I'll put together a draft plan and send it over by Friday. Then we can review it together."]]}},
+
+{t:"Problems & Incidents",z:"處理問題同事故",g:"出事都講得清楚：報告問題、引導用家排查、道歉、更新狀態、事後檢討。",rv:"Describe a real (or imagined) system incident: what happened, how you handled it, how you communicated, and what you learned.",
+d:[
+{t:"Reporting a problem",z:"報告問題",p:[["We've got an issue with the payment system.","付款系統出咗問題。"],["Users are unable to log in since this morning.","由今朝開始用家登入唔到。"],["It seems to be affecting around two hundred users.","似乎影響大約二百個用家。"],["We're looking into it right now.","我哋而家跟緊。"]],q:"Report a system outage to your manager: what, when, impact, and what you're doing.",qz:"向經理報告系統故障：咩事、幾時、影響、你做緊咩。",s:"Hi Karen, quick heads-up. We've got an issue with the customer portal. Users are unable to log in since about 9 am. It seems to be affecting around two hundred users. We're looking into it right now, and I'll update you in thirty minutes."},
+{t:"Troubleshooting with users",z:"同用家排查問題",p:[["Could you tell me exactly what happened before the error?","可唔可以講吓出錯之前發生咩事？"],["What error message are you seeing?","你見到咩錯誤訊息？"],["Could you try clearing your cache and logging in again?","可唔可以試吓清 cache 再登入？"],["Can you share your screen so I can take a look?","可唔可以 share screen 俾我睇？"]],q:"Guide a user through troubleshooting a problem over the phone.",qz:"喺電話引導用家排查問題。",s:"OK, could you tell me exactly what happened before the error? And what error message are you seeing? ... I see. Could you try clearing your cache and logging in again? If that doesn't work, can you share your screen so I can take a look?"},
+{t:"Apologising",z:"道歉同承擔責任",p:[["I'm really sorry for the inconvenience.","真係好抱歉造成不便。"],["That was our mistake, and we're fixing it.","係我哋嘅錯，我哋正修正緊。"],["I completely understand your frustration.","我完全明白你嘅不滿。"],["We'll make sure this doesn't happen again.","我哋會確保唔會再發生。"]],q:"Apologise to an upset client for a bug that affected their data.",qz:"向唔開心嘅客人為影響佢哋數據嘅bug道歉。",s:"I'm really sorry for the inconvenience. I completely understand your frustration. That was our mistake — a bug in last night's update caused some reports to show the wrong numbers. We're fixing it now, and the data itself is safe. We'll make sure this doesn't happen again."},
+{t:"Incident status updates",z:"事故進度更新",p:[["Here's a quick update on the incident.","以下係事故嘅最新情況。"],["We've identified the root cause.","我哋已經搵到根本原因。"],["The fix is being deployed now.","修正而家部署緊。"],["Everything is back to normal as of 3 pm.","截至下晝三點一切回復正常。"]],q:"Give two updates: one during an incident, and one when it's resolved.",qz:"講兩次更新：事故進行中一次，解決後一次。",s:"Hi all, here's a quick update on the incident. We've identified the root cause — a database server ran out of disk space. The fix is being deployed now. ... Update: everything is back to normal as of 3 pm. We'll share a full report tomorrow."},
+{t:"Lessons learned",z:"事後檢討",p:[["What went well, and what could we do better?","邊啲做得好，邊啲可以做得更好？"],["The root cause was a misconfigured server.","根本原因係伺服器設定錯誤。"],["Going forward, we'll add more monitoring.","之後我哋會加多啲監控。"],["It's not about blame. It's about learning.","唔係要怪邊個，而係要學習。"]],q:"Explain what caused an incident and what you'll do to prevent it next time.",qz:"解釋事故原因同之後點預防。",s:"Thanks for joining this review. It's not about blame, it's about learning. The root cause was a misconfigured server after the upgrade. What went well was our response time — we fixed it in under an hour. Going forward, we'll add more monitoring and a checklist for every upgrade."}
+],
+rp:{t:"An angry user calls the helpdesk",z:"嬲爆用家打嚟 helpdesk",turns:[["Hi, the system's been down all morning and I can't do my work!","道歉＋表示理解","I'm really sorry about that. I completely understand your frustration. Let me help you right away."],["I keep getting some error when I log in.","問錯誤訊息","Could you tell me what error message you're seeing?"],["It says 'session expired'. I've tried three times!","建議解決方法","OK, could you try clearing your cache and logging in again? That usually fixes it."],["OK, it's working now. But this keeps happening!","安撫＋承諾跟進","I'm glad it's working. I'll report this to the team so we can find the root cause and make sure it doesn't happen again."]]}},
+
+{t:"Agree, Disagree & Negotiate",z:"同意、反對同談判",g:"有禮貌咁表達唔同意見、say no、談判同說服人。",rv:"Talk about a time you disagreed with someone at work. How did you express it, and how did you reach an agreement?",
+d:[
+{t:"Agreeing & partly agreeing",z:"同意同部分同意",p:[["I totally agree with you.","我完全同意。"],["That's a fair point.","你講得有道理。"],["I see where you're coming from, but I have some concerns.","我明白你嘅出發點，但我有啲顧慮。"],["I agree up to a point.","我某程度上同意。"]],q:"Someone says: 'We should move everything to the cloud.' Partly agree and explain your concerns.",qz:"有人話「全部搬上雲」，部分同意並講顧慮。",s:"That's a fair point. The cloud would definitely save us money on hardware. I agree up to a point, but I have some concerns. Some of our older systems might not work well in the cloud, and we need to think about data privacy. Maybe we could start with one system first?"},
+{t:"Disagreeing politely",z:"禮貌地反對",p:[["I'm not sure that's the best approach.","我唔肯定呢個係最好嘅做法。"],["I'm afraid I have to disagree.","恐怕我唔太同意。"],["Have we considered the risks?","我哋有冇考慮過風險？"],["What if we tried a different approach?","不如試吓另一個方法？"]],q:"Your manager wants to skip testing to meet a deadline. Disagree politely and give reasons.",qz:"經理想為趕deadline跳過測試，禮貌反對並講原因。",s:"I understand the deadline is tight, but I'm not sure that's the best approach. Have we considered the risks? If we skip testing and something breaks in production, it could take much longer to fix. What if we tried a different approach, like testing only the critical features?"},
+{t:"Saying no & pushing back",z:"拒絕同推回",p:[["I'd love to help, but I don't have the capacity this week.","我好想幫，但今個星期真係冇空。"],["If we add this feature, the deadline will slip.","如果加呢個功能，deadline會延遲。"],["Can we revisit this next sprint?","可唔可以下個 sprint 再傾？"],["That's not something we can support right now.","呢樣嘢我哋暫時支援唔到。"]],q:"A client asks for a big change one week before launch. Push back politely.",qz:"上線前一星期客人要大改，禮貌地推回。",s:"Thanks for the suggestion, I can see why it's useful. But if we add this feature now, the launch date will slip, and we'd need to retest everything. Can we revisit this after launch? We could include it in the next release."},
+{t:"Negotiating",z:"談判同妥協",p:[["How about we meet halfway?","不如我哋各讓一步？"],["We could deliver the core features first, and the rest later.","我哋可以先交核心功能，其餘遲啲。"],["Would that work for you?","咁你覺得得唔得？"],["If you can give us one more week, we can include it.","如果多俾一個星期，我哋可以加埋。"]],q:"Negotiate a deadline with a client. Propose a compromise.",qz:"同客人談deadline，提出妥協方案。",s:"I understand the date is important. How about we meet halfway? We could deliver the core features on the original date, and the reporting part two weeks later. Or, if you can give us one more week, we can include everything. Would that work for you?"},
+{t:"Persuading",z:"說服別人",p:[["The main reason I'm suggesting this is cost.","我建議呢個主要係因為成本。"],["In the long run, it'll save us a lot of time.","長遠嚟講會慳好多時間。"],["Other companies have had great results with it.","其他公司用咗效果好好。"],["Let me show you some numbers.","等我俾你睇啲數字。"]],q:"Persuade your team to adopt a new tool (e.g. automated testing).",qz:"說服團隊用一個新工具（例如自動化測試）。",s:"I'd like to suggest we start using automated testing. The main reason is time. Right now we spend two days testing every release. In the long run, automation will save us a lot of time and catch bugs earlier. Other companies have had great results with it. Let me show you some numbers."}
+],
+rp:{t:"Client wants extra features",z:"客人想加功能但唔改deadline",turns:[["We'd like to add a reporting dashboard. It should be easy, right?","解釋唔簡單","It's a great idea, but it's actually more complex than it looks. It needs new data and testing."],["But we really need it for the launch next month.","講影響","I understand. But if we add it now, the deadline will slip by about three weeks."],["Hmm, we can't move the launch date.","提出妥協","How about we launch the core system on time, and add the dashboard in phase two?"],["OK, phase two sounds reasonable. Can you send me a plan?","同意＋下一步","Of course. I'll put together a plan and send it over by Friday."]]}},
+
+{t:"Presentations & Demos",z:"簡報同系統示範",g:"做 demo 唔慌：開場、轉場、講好處、答問題、出事救場。",rv:"Give a mini presentation of a system or app you like: what problem it solves, a quick walkthrough, and the key benefits.",
+d:[
+{t:"Opening a demo",z:"簡報開場",p:[["Thanks for having me. Today I'd like to show you our new portal.","多謝邀請，今日想同大家示範新平台。"],["I'll start with an overview, then do a live demo.","我會先概覽，再做現場示範。"],["Feel free to stop me if you have any questions.","有問題隨時打斷我。"],["This should take about twenty minutes.","大約需要二十分鐘。"]],q:"Open a 15-minute demo of a system.",qz:"為一個15分鐘嘅系統示範開場。",s:"Good morning, everyone, and thanks for having me. Today I'd like to show you our new staff portal. I'll start with a quick overview, then do a live demo, and we'll finish with questions. Feel free to stop me if you have any questions. This should take about fifteen minutes."},
+{t:"Transitions",z:"轉場用語",p:[["Let's move on to the next part.","我哋去下一部分。"],["As you can see on the screen, the dashboard shows all open tickets.","大家喺畫面見到，儀表板顯示所有未處理嘅 ticket。"],["Now I'm going to show you how to create a new request.","而家示範點樣開新申請。"],["So that's how the search works.","咁就係搜尋功能點運作。"]],q:"Demo a feature of any app you know, using transition phrases.",qz:"用轉場句子示範任何一個App嘅功能。",s:"As you can see on the screen, this is the home page. The dashboard shows all open tickets. Now I'm going to show you how to create a new request. I click here, fill in the title, and press submit. So that's how creating a request works. Let's move on to the next part: search."},
+{t:"Highlighting benefits",z:"強調好處",p:[["This will save your team about two hours a week.","呢個每星期幫你團隊慳大約兩個鐘。"],["The key benefit here is fewer manual errors.","主要好處係減少人手出錯。"],["What this means for you is faster approvals.","對你嚟講即係審批快咗。"],["Users no longer need to fill in paper forms.","用家唔使再填紙本表格。"]],q:"Explain three benefits of a system for its users — benefits, not features.",qz:"講一個系統對用家嘅三個好處（唔係功能）。",s:"So what does this mean for you? First, users no longer need to fill in paper forms, so the whole process is faster. Second, the key benefit here is fewer manual errors, because the system checks everything. And third, this will save your team about two hours a week."},
+{t:"Handling questions",z:"處理提問",p:[["That's a great question.","好問題。"],["I'm not one hundred percent sure, but I'll find out and let you know.","我唔係百分百肯定，我查清楚再話你知。"],["If I understand correctly, you're asking about security.","如果我冇理解錯，你係問保安方面。"],["Does that answer your question?","咁有冇解答到你問題？"]],q:"Someone asks a tough question you don't know the answer to. Handle it professionally.",qz:"有人問一條你唔識答嘅難題，專業咁處理。",s:"That's a great question. If I understand correctly, you're asking whether the system can connect to your old database. I'm not one hundred percent sure, but I'll check with our engineers and let you know by tomorrow. Does that sound OK?"},
+{t:"When the demo goes wrong",z:"示範出事救場",p:[["Looks like the system is a bit slow today.","今日個系統似乎有啲慢。"],["Bear with me for a second.","請等我一陣。"],["Let me try that again.","等我再試一次。"],["I'll show you a screenshot instead.","我改為俾你睇截圖。"]],q:"Your live demo crashes. Handle it calmly and keep going.",qz:"現場示範當機，冷靜處理繼續落去。",s:"Hmm, looks like the system is a bit slow today. Bear with me for a second. Let me try that again. ... OK, it's still loading, so I'll show you a screenshot instead. As you can see, this is the report you'll get every Monday. I'll send you a recording of the full demo later."}
+],
+rp:{t:"Q&A after a demo",z:"示範後答問",turns:[["Thanks for the demo. How long will it take to train our staff?","答培訓時間","Good question. Most users can learn it in about an hour. We'll also provide a short video guide."],["What about security? Where is our data stored?","答保安問題","All the data is stored in a secure cloud in this region, and it's encrypted."],["Can it connect with our existing HR system?","唔肯定，承諾跟進","I'm not one hundred percent sure. I'll check with our engineers and get back to you this week."],["Great. What are the next steps?","講下一步","I'll send you the demo recording and a proposal by Friday. Then we can set up a trial."]]}},
+
+{t:"Calls & Socialising",z:"視像會議同社交",g:"視像會議應變、會前 small talk、下班社交、職場 idioms、講自己背景。",rv:"Talk about life abroad: where you're from, how it compares with home, and how you socialise with colleagues.",
+d:[
+{t:"Video call problems",z:"視像會議出問題",p:[["Sorry, you're breaking up a bit.","唔好意思，你把聲斷斷續續。"],["I think you're on mute.","我諗你 mute 咗。"],["Can you see my screen now?","而家見唔見到我個畫面？"],["My connection dropped. Could you repeat the last part?","我斷咗線，可唔可以重複最後嗰部分？"]],q:"Handle some connection problems at the start of a video call.",qz:"處理視像會議開頭嘅網絡問題。",s:"Hi Mike, can you hear me? ... Sorry, you're breaking up a bit. Oh, I think you're on mute. ... Great, now I can hear you. Let me share my screen. Can you see my screen now? Perfect, let's get started."},
+{t:"Small talk before meetings",z:"會前閒聊",p:[["How's your week going so far?","今個星期過成點？"],["Has it been a busy week for you?","你今個星期忙唔忙？"],["Any plans for the holidays?","假期有咩計劃？"],["Where are you calling in from today?","你今日喺邊度打嚟？"]],q:"Make small talk with a client while waiting for others to join a call.",qz:"等其他人入會時同客人閒聊。",s:"Hi Emma, good to see you. How's your week going so far? ... Yeah, it's been a busy week for us too, with the year-end release. Where are you calling in from today? Oh nice. Any plans for the holidays?"},
+{t:"After-work socialising",z:"下班社交",p:[["Are you coming to the drinks on Friday?","你星期五會唔會去飲嘢？"],["I'll grab the next round.","下一輪我請。"],["I'd better get going. I've got an early start tomorrow.","我要走喇，聽日要早起。"],["It was great to chat outside of work.","返工以外傾吓偈真好。"]],q:"You're at a team dinner. Start a chat with a colleague you don't know well.",qz:"團隊晚飯，同一個唔太熟嘅同事傾偈。",s:"Hi, I don't think we've really met. I'm {N} from IT. Which team are you in? ... Oh, marketing! How long have you been here? ... Nice. Are you coming to the drinks on Friday? Great, I'll grab the first round!"},
+{t:"Workplace idioms",z:"職場常用 idioms",p:[["Let's touch base next week.","我哋下星期再聯絡吓。"],["I'm on the same page as you.","我同你諗法一致。"],["We're back to square one.","我哋返回起點。"],["Let's keep the ball rolling.","我哋繼續推進。"]],q:"Use at least three idioms to describe the status of a project.",qz:"用最少三個 idioms 講項目狀況。",s:"So, here's where we are. The vendor rejected our design, so we're back to square one on the payment page. But I think we're all on the same page about the new approach. Let's keep the ball rolling and touch base next week."},
+{t:"Talking about home",z:"講自己嘅家鄉",p:[["I'm originally from Hong Kong.","我本身係香港人。"],["You should try dim sum if you ever visit.","如果你去開，一定要試吓點心。"],["It's quite different from back home, but I'm getting used to it.","同屋企好唔同，不過我慢慢習慣緊。"],["Do you follow any sports?","你有冇睇開咩運動？"]],q:"Tell a colleague about Hong Kong and what you like about living abroad.",qz:"同同事講香港同你鍾意外國生活嘅地方。",s:"I'm originally from Hong Kong. It's a really busy city, with amazing food. You should try dim sum if you ever visit. Life here is quite different from back home — it's much quieter and there's more nature — but I'm getting used to it. I really enjoy the work-life balance."}
+],
+rp:{t:"Team lunch chat",z:"同同事食 lunch 傾偈",turns:[["So, where are you from originally?","講你嚟自邊度","I'm originally from Hong Kong. I moved here about a year ago."],["Oh nice! What's the food like there?","講香港美食","It's amazing. You should try dim sum if you ever visit. There's food everywhere, all night."],["How are you finding life here?","講適應情況","It's quite different from back home, but I'm getting used to it. I love the parks here."],["Any plans this weekend?","講計劃＋反問","I might go hiking if the weather is nice. How about you?"]]}},
+
+{t:"Career & Workplace Culture",z:"事業發展同職場文化",g:"同上司傾發展、俾同收 feedback、講成就、面試、請假。",rv:"Talk about your career: your biggest achievement, your strengths, and where you want to be in two years.",
+d:[
+{t:"Giving & receiving feedback",z:"俾同收 feedback",p:[["Thanks for the feedback. That's really helpful.","多謝你嘅意見，好有幫助。"],["One thing that could be improved is the documentation.","有一樣可以改善嘅係文件。"],["You did a great job on the release.","今次發佈你做得好好。"],["Could you give me an example so I can improve?","可唔可以舉個例等我改善？"]],q:"Give constructive feedback to a junior colleague: something positive, then one thing to improve.",qz:"俾建設性意見初級同事：先讚，再講一樣要改善。",s:"Hey Ben, do you have a minute? First, you did a great job on the release — the code was clean and well tested. One thing that could be improved is the documentation. Next time, could you add a short note on how to set it up? It'll really help the support team."},
+{t:"One-on-one with your manager",z:"同上司 one-on-one",p:[["I'd like to talk about my career development.","我想傾吓我嘅事業發展。"],["I'm interested in taking on more responsibility.","我有興趣承擔多啲責任。"],["Is there any training I could do?","有冇咩培訓我可以參加？"],["What do you think I should focus on?","你覺得我應該專注邊方面？"]],q:"In a one-on-one, talk about your goals for the next year.",qz:"喺 one-on-one 講你未來一年嘅目標。",s:"Thanks for making the time. I'd like to talk about my career development. I'm interested in taking on more responsibility, especially working directly with clients. Is there any training I could do, maybe in project management? What do you think I should focus on?"},
+{t:"Talking about achievements",z:"講自己嘅成就",p:[["I led the migration of our CRM to the cloud.","我帶領咗CRM搬上雲。"],["As a result, we cut costs by thirty percent.","結果我哋減咗三成成本。"],["I was responsible for coordinating with three vendors.","我負責協調三個供應商。"],["I'm most proud of how we handled the go-live.","我最自豪嘅係我哋點樣處理上線。"]],q:"Describe one project achievement using STAR: Situation, Task, Action, Result.",qz:"用STAR（情況、任務、行動、結果）講一個項目成就。",s:"Last year, our CRM system was old and expensive to run. I was asked to lead the migration to the cloud. I was responsible for coordinating with three vendors and planning the go-live. As a result, we cut costs by thirty percent with zero downtime. I'm most proud of how we handled the go-live."},
+{t:"Job interview basics",z:"面試基本",p:[["I'm a systems analyst with five years' experience.","我係有五年經驗嘅系統分析員。"],["I'm looking for a role where I can grow.","我想搵一份可以成長嘅工作。"],["One of my strengths is communicating with non-technical users.","我其中一個強項係同非技術用家溝通。"],["What does a typical day look like in this role?","呢個職位平時一日做啲咩？"]],q:"Answer the interview question 'Tell me about yourself' in under 90 seconds.",qz:"喺90秒內回答面試題「介紹一下你自己」。",s:"Sure. I'm a systems analyst with five years' experience, mainly in finance and logistics. In my current role, I gather requirements from users and work with developers to deliver internal systems. One of my strengths is communicating with non-technical users. Now I'm looking for a role where I can grow and work with international clients."},
+{t:"Leave & work requests",z:"請假同工作安排",p:[["Would it be OK if I worked from home tomorrow?","我聽日WFH得唔得？"],["I'd like to take a few days off next month.","我想下個月放幾日假。"],["I'm not feeling well, so I'll be off today.","我唔舒服，今日請病假。"],["I've handed over my tasks to Amy while I'm away.","我放假期間已經交咗啲工作俾Amy。"]],q:"Ask your manager for leave and explain how your work will be covered.",qz:"向上司請假，講你嘅工作點安排。",s:"Hi Karen, I'd like to take a few days off next month, from the 10th to the 14th, to visit my family. The release will be finished by then, and I've already talked to Amy — she can cover the support tickets while I'm away. Would that be OK?"}
+],
+rp:{t:"One-on-one with your manager",z:"同上司 one-on-one",turns:[["So, how are things going for you?","講近況","Pretty good, thanks. The new project is going well, and I'm learning a lot."],["Good to hear. Anything you're finding challenging?","講一個挑戰","To be honest, client meetings are still a bit challenging, but I'm practising my English every day."],["Where do you see yourself in a year?","講目標","I'd like to take on more responsibility, maybe leading some client meetings myself."],["Is there anything I can do to support you?","提出要求","Maybe I could join more client calls with you, and is there any training I could do?"]]}},
+
+{t:"Final Integration",z:"總複習同模擬實戰",g:"將三個月所學串連：模擬客戶會議、事故會議、demo、面試，最後回顧進步。",rv:"Reflect on your 3-month journey: what's improved, what's still hard, and your English goals for the next 3 months.",
+d:[
+{t:"Mock client meeting",z:"模擬客戶會議",p:[["Thanks for making the time today.","多謝你今日抽時間。"],["Before we dive in, let me quickly recap where we are.","開始之前，等我快速總結吓目前進度。"],["What I'd like to get out of today is agreement on the timeline.","今日我希望可以就時間表達成共識。"],["Let's schedule a follow-up for next week.","我哋約下星期再跟進。"]],q:"Open a client meeting: thank them, recap the project status, and state today's goal.",qz:"開客戶會議：道謝、總結項目進度、講今日目標。",s:"Hi everyone, thanks for making the time today. Before we dive in, let me quickly recap where we are. We finished the design last month, and development is about sixty percent done. What I'd like to get out of today is agreement on the timeline for testing and go-live."},
+{t:"Mock incident call",z:"模擬事故會議",p:[["Let's get everyone on the same page.","等大家掌握同一資訊。"],["What we know so far is that the database is overloaded.","目前知道嘅係數據庫負荷過重。"],["Our priority right now is to restore service.","我哋而家首要係恢復服務。"],["I'll send an update every thirty minutes.","我會每三十分鐘更新一次。"]],q:"Lead an incident call: explain the situation, the priority, who does what, and the update plan.",qz:"主持事故會議：講情況、優先次序、分工、更新安排。",s:"Thanks for joining at short notice. Let's get everyone on the same page. What we know so far is that the database is overloaded, and users can't place orders. Our priority right now is to restore service. Tom, please restart the backup server. Amy, please update the customers. I'll send an update every thirty minutes."},
+{t:"Mock demo",z:"模擬系統示範",p:[["Let me show you how this solves the problem we discussed.","等我示範呢個點解決我哋討論過嘅問題。"],["This is the part I think you'll like the most.","呢部分我諗你會最鍾意。"],["Let's pause here. Any questions so far?","喺度停一停，到目前有冇問題？"],["To wrap up, here are the three key takeaways.","總結一下，有三個重點。"]],q:"Give a two-minute demo of your favourite app or system, with a clear ending.",qz:"兩分鐘示範你最鍾意嘅App或系統，要有清晰結尾。",s:"Let me show you how this solves the problem we discussed. Here's the new dashboard. And this is the part I think you'll like the most: one-click reports. Let's pause here. Any questions so far? ... To wrap up, here are the three key takeaways: it's faster, it's simpler, and it saves your team time."},
+{t:"Mock interview",z:"模擬面試",p:[["That's a good question. Let me think for a second.","好問題，等我諗一諗。"],["A good example of that is when I handled a major outage.","一個好例子係我處理一次大型故障。"],["What I learned from that experience was the importance of communication.","嗰次經驗我學到溝通嘅重要。"],["Thank you for your time. I look forward to hearing from you.","多謝你嘅時間，期待你嘅消息。"]],q:"Answer: 'Tell me about a time you dealt with a difficult stakeholder.'",qz:"回答：「講一次你處理難搞持份者嘅經驗。」",s:"That's a good question. Let me think for a second. A good example is when a client wanted to add five new features two weeks before launch. I listened to their concerns, explained the risks, and suggested a phase two. In the end, we launched on time and they were happy. What I learned was the importance of clear communication."},
+{t:"Reflection & next steps",z:"回顧同下一步",p:[["Over the past three months, I've improved a lot.","過去三個月，我進步咗好多。"],["I feel much more confident speaking in meetings.","我喺會議講嘢有信心好多。"],["I still need to work on my fluency.","我仲要加強流利度。"],["My next goal is to lead a client meeting in English.","我下一個目標係用英文主持客戶會議。"]],q:"Talk about your progress over the course and your next goals.",qz:"講你喺呢個課程嘅進步同下一步目標。",s:"Over the past three months, I've improved a lot. I practised almost every day, and I feel much more confident speaking in meetings. I can explain technical things more simply now. I still need to work on my fluency and listening. My next goal is to lead a client meeting in English."}
+],
+rp:{t:"Final boss: full client meeting",z:"終極挑戰：完整客戶會議",turns:[["Hi, thanks for joining. So, how's the project going?","報告進度","Thanks for having me. We're on track. Development is about eighty percent done, and testing starts next week."],["We heard there was an outage last week. What happened?","解釋事故","Yes, I'm sorry about that. The root cause was a misconfigured server. It's fixed, and we've added more monitoring."],["We also want a mobile app. Can you do it by next month?","推回＋妥協","That's a great idea, but realistically it's not possible by next month. How about we plan it for phase two?"],["OK. Can you summarise what we agreed today?","總結","Sure. To summarise: testing starts next week, go-live stays on the 20th, and the mobile app moves to phase two. I'll send the notes today."]]}}
+];
+
+/* ========== placement test ========== */
+const SELF_Q=["我可以用英文流暢咁自我介紹同講自己份工","開會時，我聽得明外國同事/客人大部分內容","我可以用英文向非技術人士解釋系統或技術問題","講英文時我唔會好緊張，可以即時回應"];
+const SCALE=["好難","有啲難","大致OK","好有信心"];
+const MCQ=[
+{q:"Colleague: \"Hey, how's it going?\" — 最自然嘅回應係？",o:["Not bad, thanks. You?","I am going to the office.","It is going well the meeting."],a:0},
+{q:"開會時你聽唔清楚，應該講：",o:["What? Repeat again.","Sorry, could you say that again?","You speak again please."],a:1},
+{q:"客人要求一個你唔肯定做唔做到嘅功能，最專業嘅回應：",o:["No, impossible.","OK no problem, we do it tomorrow.","I'll check with the team and get back to you."],a:2},
+{q:"\"Let's touch base next week\" 意思係：",o:["下星期再簡單聯絡/傾一傾","下星期去打棒球","下星期搬去新基地"],a:0},
+{q:"邊句文法正確？",o:["I am working here since 2019.","I've been working here since 2019.","I work here since 2019."],a:1},
+{q:"想禮貌地表達唔同意：",o:["You are wrong.","That's a bad idea.","I see your point, but I have some concerns."],a:2},
+{q:"\"The deadline might slip\" 意思係：",o:["Deadline 可能會延遲","Deadline 可能會取消","Deadline 會提早"],a:0},
+{q:"Stand-up 報告進度，最自然係：",o:["We're on track to finish by Friday.","We are on the track for finish Friday.","Friday we finishing on track."],a:0},
+{q:"\"Could you walk me through the process?\" 意思係：",o:["可唔可以陪我行過去？","可唔可以一步步講解個流程？","可唔可以幫我完成個流程？"],a:1},
+{q:"同事話 \"I'm tied up right now.\"，佢意思係：",o:["佢而家好忙","佢而家好攰","佢而家唔開心"],a:0}
+];
+const READ_TEXT="Good morning, everyone. Thanks for joining the call. Today I'd like to give you a quick update on the system upgrade. We finished testing last week, and we're planning to go live next Monday. If you have any questions, please feel free to ask.";
+const TALK_PROMPT="Introduce yourself and describe your job in IT. Talk for about 60 seconds.";
+
+const LV={
+ 1:{name:"基礎 Foundation",cefr:"A2–B1",rate:.85,talk:45,review:60,desc:"重點建立開口信心，先學短句、多跟讀。"},
+ 2:{name:"中級 Intermediate",cefr:"B1–B2",rate:.95,talk:75,review:90,desc:"已有基礎，重點係講得更長、更有條理。"},
+ 3:{name:"進階 Advanced",cefr:"B2+",rate:1.05,talk:120,review:150,desc:"重點係自然流利、專業用語同即場應變。"}
+};
+const TOTAL=84;
+
+/* ========== state ========== */
+const KEY="speakup-it-v1";
+const defState=()=>({name:"",level:0,accent:"en-US",rateAdj:0,showZh:true,startDate:null,assessments:[],days:{},records:[],phrase:{}});
+let S=load();
+function load(){try{return Object.assign(defState(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return defState()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ymd=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nm=()=>S.name||"Alex";
+const F=s=>String(s).replaceAll("{N}",nm());
+
+/* ========== utils ========== */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const IC={
+ home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ play:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+ slow:'<path d="M3.5 18a9 9 0 1 1 17 0"/><path d="M12 14l-3-4"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
+ check:'<path d="m5 12 5 5L20 7"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+};
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+
+/* ========== speech ========== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const TTS=window.speechSynthesis;
+const effRate=()=>Math.max(.6,Math.min(1.3,(LV[S.level||2].rate)+(+S.rateAdj||0)));
+function pickVoice(){if(!TTS)return null;const vs=TTS.getVoices();const pref=/Google|Natural|Samantha|Daniel|Karen|Aria|Jenny|Guy|Libby|Ava/i;return vs.find(v=>v.lang.replace("_","-")===S.accent&&pref.test(v.name))||vs.find(v=>v.lang.replace("_","-")===S.accent)||vs.find(v=>/^en/i.test(v.lang))}
+if(TTS){TTS.getVoices();TTS.onvoiceschanged=()=>{}}
+function speak(text,rate,onend){if(!TTS){toast("呢個瀏覽器唔支援朗讀");return}TTS.cancel();const u=new SpeechSynthesisUtterance(F(text));u.lang=S.accent;u.rate=rate||effRate();const v=pickVoice();if(v)u.voice=v;if(onend)u.onend=onend;TTS.speak(u)}
+
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/%/g," percent").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean);
+function lcs(a,b){const m=a.length,n=b.length;if(!m||!n)return 0;let prev=new Array(n+1).fill(0);for(let i=1;i<=m;i++){const cur=new Array(n+1).fill(0);for(let j=1;j<=n;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur}return prev[n]}
+function compare(target,said){
+  const toks=F(target).split(/\s+/);const flat=[];const owner=[];
+  toks.forEach((t,ti)=>norm(t).forEach(w=>{flat.push(w);owner.push(ti)}));
+  const s=norm(said);const m=flat.length,n=s.length;
+  const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=flat[i-1]===s[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Array(m).fill(false);let i=m,j=n;
+  while(i>0&&j>0){if(flat[i-1]===s[j-1]){hit[i-1]=true;i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+  const tokOk=toks.map((_,ti)=>{const idx=owner.map((o,k)=>o===ti?k:-1).filter(k=>k>=0);return idx.length?idx.every(k=>hit[k]):true});
+  const html=toks.map((t,ti)=>`<span class="${tokOk[ti]?"w-ok":"w-miss"}">${esc(t)}</span>`).join(" ");
+  return {score:m?dp[m][n]/m:0,html};
+}
+function phraseUsed(p,w){const pw=norm(F(p));if(!pw.length||!w.length)return false;const win=Math.max(pw.length+3,Math.round(pw.length*1.5));if(w.length<=win)return lcs(pw,w)/pw.length>=.7;for(let i=0;i<=w.length-win;i++){if(lcs(pw,w.slice(i,i+win))/pw.length>=.7)return true}return false}
+const FILLERS=["um","uh","er","erm","ah","like","you know","basically","actually","kind of","sort of","i mean"];
+function analyze(text,secs,phrases=[]){
+  const w=norm(text);const words=w.length;const mins=secs/60;
+  const wpm=secs>5?Math.round(words/mins):0;
+  const j=" "+w.join(" ")+" ";let fillers=0;
+  FILLERS.forEach(f=>{let idx=0,c=0;const k=" "+f+" ";while((idx=j.indexOf(k,idx))>-1){c++;idx+=k.length-1}fillers+=c});
+  const uniq=new Set(w).size;
+  const used=phrases.filter(p=>phraseUsed(p,w));
+  return {words,wpm,fillers,uniq,used,secs:Math.round(secs)};
+}
+
+function listenOnce(onInterim,maxMs=14000){
+  return new Promise((resolve,reject)=>{
+    if(!SR)return reject({error:"unsupported"});
+    const r=new SR();r.lang=S.accent;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+    let fin="",done=false;const t=setTimeout(()=>{try{r.stop()}catch(e){}},maxMs);
+    r.onresult=e=>{let it="";for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr+" ";else it+=tr}onInterim&&onInterim((fin+it).trim())};
+    r.onerror=e=>{if(done)return;done=true;clearTimeout(t);if(e.error==="no-speech"||e.error==="aborted")resolve(fin.trim());else reject(e)};
+    r.onend=()=>{if(done)return;done=true;clearTimeout(t);resolve(fin.trim())};
+    try{r.start()}catch(e){done=true;reject({error:"start"})}
+    listenOnce.cur=r;
+  });
+}
+function micError(e){const k=e&&e.error;if(k==="not-allowed"||k==="service-not-allowed")return"未能使用咪高峰：請允許瀏覽器存取咪高峰。如果你喺預覽視窗開，請下載個HTML檔用 Chrome 直接打開。";if(k==="unsupported")return"呢個瀏覽器唔支援語音辨識，建議用電腦版 Chrome 或 Edge。";if(k==="network")return"語音辨識需要網絡連線，請檢查網絡。";return"語音辨識出錯（"+(k||"unknown")+"），請再試一次。"}
+
+class Session{
+  constructor(o){this.o=o||{}}
+  async start(){
+    this.running=true;this.fin="";this.it="";this.t0=Date.now();this.audioUrl=null;
+    if(navigator.mediaDevices&&window.MediaRecorder){
+      try{this.stream=await navigator.mediaDevices.getUserMedia({audio:true});this.chunks=[];this.mr=new MediaRecorder(this.stream);this.mr.ondataavailable=e=>{if(e.data.size)this.chunks.push(e.data)};this.mr.start()}
+      catch(e){this.micErr=e}
+    }
+    if(SR)this._sr();
+    this.tick=setInterval(()=>this.o.onTick&&this.o.onTick(this.elapsed()),200);
+  }
+  _sr(){
+    const r=new SR();r.lang=S.accent;r.continuous=true;r.interimResults=true;
+    r.onresult=e=>{let it="";for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results[i][0].transcript;if(e.results[i].isFinal)this.fin+=tr.trim()+" ";else it+=tr}this.it=it;this.o.onText&&this.o.onText(this.text())};
+    r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){this.denied=true;this.o.onError&&this.o.onError(e)}};
+    r.onend=()=>{if(this.it){this.fin+=this.it.trim()+" ";this.it=""}if(this.running&&!this.denied){try{this._sr()}catch(e){}}};
+    this.r=r;try{r.start()}catch(e){}
+  }
+  text(){return(this.fin+this.it).trim()}
+  elapsed(){return(Date.now()-this.t0)/1000}
+  stop(){
+    return new Promise(res=>{
+      this.running=false;clearInterval(this.tick);const secs=this.elapsed();
+      try{this.r&&this.r.stop()}catch(e){}
+      const finish=()=>setTimeout(()=>{if(this.it){this.fin+=this.it;this.it=""}res({secs,text:this.fin.trim(),audioUrl:this.audioUrl})},650);
+      if(this.mr&&this.mr.state!=="inactive"){this.mr.onstop=()=>{try{this.audioUrl=URL.createObjectURL(new Blob(this.chunks,{type:this.mr.mimeType||"audio/webm"}))}catch(e){}this.stream.getTracks().forEach(t=>t.stop());finish()};this.mr.stop()}else finish();
+    });
+  }
+}
+
+/* ========== day helpers ========== */
+function dayInfo(n){const w=Math.ceil(n/7),d=(n-1)%7+1,W=WEEKS[w-1];const type=d<=5?"lesson":d===6?"roleplay":"review";return{n,w,d,W,type,L:d<=5?W.d[d-1]:null}}
+function dayTitle(i){return i.type==="lesson"?i.L.t:i.type==="roleplay"?"Role-play: "+i.W.rp.t:"Weekly Review"}
+function dayZh(i){return i.type==="lesson"?i.L.z:i.type==="roleplay"?"角色扮演："+i.W.rp.z:"每週複習："+i.W.z}
+function currentDay(){for(let n=1;n<=TOTAL;n++)if(!(S.days[n]&&S.days[n].done))return n;return TOTAL}
+function unlocked(n){return n>=1&&n<=TOTAL&&(n<=currentDay()||(S.days[n]&&S.days[n].done))}
+function dayState(n){return S.days[n]||(S.days[n]={steps:{},done:false,secs:0})}
+function doneCount(){return Object.values(S.days).filter(d=>d.done).length}
+function activeDates(){const s=new Set();Object.values(S.days).forEach(d=>d.done&&d.date&&s.add(d.date));S.records.forEach(r=>r.date&&s.add(r.date));return s}
+function streak(){const s=activeDates();let c=0;const d=new Date();if(!s.has(ymd(d)))d.setDate(d.getDate()-1);while(s.has(ymd(d))){c++;d.setDate(d.getDate()-1)}return c}
+function addRecord(r){S.records.push(Object.assign({ts:Date.now(),date:ymd()},r));if(S.records.length>500)S.records=S.records.slice(-500);save()}
+
+/* ========== router ========== */
+let dayTimer=null;
+function stopTimers(){clearInterval(dayTimer);dayTimer=null;if(TTS)TTS.cancel();if(activeSession){activeSession.running=false;try{activeSession.r&&activeSession.r.stop()}catch(e){}try{activeSession.mr&&activeSession.mr.state!=="inactive"&&activeSession.mr.stop();activeSession.stream&&activeSession.stream.getTracks().forEach(t=>t.stop())}catch(e){}activeSession=null}}
+let activeSession=null;
+function setNav(cur){
+  const items=[["today","今日","home"],["course","課程","map"],["progress","進度","chart"],["phrases","詞庫","book"],["settings","設定","gear"]];
+  $("#nav").innerHTML=S.level?items.map(([k,l,ic])=>`<a href="#/${k}" id="nav-${k}" class="${cur===k?"on":""}">${icon(ic)}<span>${l}</span></a>`).join(""):"";
+}
+function route(){
+  document.querySelectorAll(".modal").forEach(m=>m.remove());
+  stopTimers();
+  const parts=(location.hash||"#/today").slice(2).split("/");const v=parts[0]||"today",arg=parts[1];
+  const V=$("#view");V.innerHTML="";V.className="wrap fade-in";void V.offsetWidth;
+  window.scrollTo(0,0);
+  if(v==="assess"){setNav("");return viewAssess(V)}
+  if(!S.level){setNav("");return viewWelcome(V)}
+  if(v==="day"){setNav("today");return viewDay(V,+arg)}
+  setNav(v);
+  ({today:()=>viewDay(V,currentDay()),course:()=>viewCourse(V),progress:()=>viewProgress(V),phrases:()=>viewPhrases(V),settings:()=>viewSettings(V)}[v]||(()=>viewDay(V,currentDay())))();
+}
+window.addEventListener("hashchange",route);
+
+/* ========== welcome ========== */
+function viewWelcome(V){
+  V.innerHTML=`<section class="welcome">
+  <div class="card hero">
+    <span class="eyebrow">90-Day Speaking Program · for IT Professionals</span>
+    <h1>用 3 個月，<br>講到一口<em>有自信</em>嘅職場英文</h1>
+    <p class="lead">專為 IT 人設計：同客人傾 requirement、開會報進度、解釋系統、處理 incident，加埋外國生活日常用語。每日 15–30 分鐘，一步步帶住你練。</p>
+    <ul class="how">
+      <li><span class="n">1</span><b>程度評估</b><span>約 8 分鐘：自評、選擇題、朗讀、即興講</span></li>
+      <li><span class="n">2</span><b>每日任務</b><span>學 4 句 → 跟讀 → 口語挑戰 → 反思</span></li>
+      <li><span class="n">3</span><b>追蹤進步</b><span>語速、流利度、連續日數、錄音紀錄</span></li>
+    </ul>
+    <div style="max-width:380px"><label class="field">你想我點稱呼你？（會用喺練習句子入面）<input type="text" id="w-name" placeholder="e.g. Ken" value="${esc(S.name)}"></label></div>
+    <div class="row" style="margin-top:20px">
+      <button class="btn btn-pri btn-lg" id="w-start">開始程度評估 ${icon("right")}</button>
+      <button class="btn btn-ghost" id="w-skip">跳過，自己揀程度</button>
+    </div>
+    <div id="w-levels" class="hidden"><div class="lv-pick">${[1,2,3].map(l=>`<button data-l="${l}" id="w-lv-${l}"><b>${LV[l].name}</b><span>${LV[l].cefr} · ${LV[l].desc}</span></button>`).join("")}</div></div>
+  </div>
+  ${!SR?`<div class="notice">${icon("info")}<div>你而家用緊嘅瀏覽器唔支援語音辨識，部分評分功能會用唔到。建議用<b>電腦版 Chrome 或 Edge</b>打開，練習效果最好。</div></div>`:`<div class="notice info">${icon("info")}<div>練習時會用到咪高峰同語音辨識（建議用 Chrome / Edge 並戴耳機）。所有進度只會儲存喺你部機嘅瀏覽器。</div></div>`}
+  </section>`;
+  const setName=()=>{S.name=$("#w-name").value.trim();save()};
+  $("#w-start").onclick=()=>{setName();location.hash="#/assess"};
+  $("#w-skip").onclick=()=>$("#w-levels").classList.toggle("hidden");
+  $$("#w-levels button").forEach(b=>b.onclick=()=>{setName();S.level=+b.dataset.l;S.startDate=S.startDate||ymd();save();location.hash="#/today";route()});
+}
+
+/* ========== assessment ========== */
+function viewAssess(V){
+  const A={step:0,self:[0,0,0,0],mcq:new Array(MCQ.length).fill(-1),qi:0,read:null,talk:null};
+  const steps=["開始","自我評估","選擇題","朗讀","即興講","結果"];
+  function shell(inner){
+    V.innerHTML=`<div class="assess">
+      <div class="assess-top"><button class="icon-btn" id="a-exit" title="離開">${icon("left")}</button><div class="bar"><i style="width:${A.step/5*100}%"></i></div><span class="faint" style="font-size:13px">${steps[A.step]}</span></div>
+      <div class="card fade-in">${inner}</div></div>`;
+    $("#a-exit").onclick=()=>{stopTimers();location.hash=S.level?"#/today":"#/";if(!S.level)route()};
+  }
+  function render(){
+    stopTimers();
+    if(A.step===0){
+      shell(`<span class="eyebrow">Placement Test</span><h2 class="q-title">程度評估（約 8 分鐘）</h2>
+      <p class="muted">分四部分：①自我評估 ②10 條職場英文選擇題 ③朗讀一段會議開場白 ④即興講 60 秒自我介紹。完成後會建議你嘅起步程度，之後所有任務難度（目標講話長度、語速、提示）都會跟住調整。</p>
+      <div class="row" style="margin-top:22px"><button class="btn btn-pri btn-lg" id="a-go">開始 ${icon("right")}</button></div>`);
+      $("#a-go").onclick=()=>{A.step=1;render()};
+    }else if(A.step===1){
+      shell(`<span class="eyebrow">Part 1 / 4</span><h2 class="q-title">你覺得自己而家嘅英文口語點？</h2>
+      ${SELF_Q.map((q,i)=>`<div class="self-q"><b style="font-weight:600">${q}</b><div class="scale">${SCALE.map((s,k)=>`<button data-i="${i}" data-k="${k+1}" class="${A.self[i]===k+1?"sel":""}">${s}</button>`).join("")}</div></div>`).join("")}
+      <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn btn-pri" id="a-next" ${A.self.includes(0)?"disabled":""}>下一步 ${icon("right")}</button></div>`);
+      $$(".scale button").forEach(b=>b.onclick=()=>{A.self[+b.dataset.i]=+b.dataset.k;render()});
+      $("#a-next").onclick=()=>{A.step=2;render()};
+    }else if(A.step===2){
+      const q=MCQ[A.qi];
+      shell(`<span class="eyebrow">Part 2 / 4 · 第 ${A.qi+1} / ${MCQ.length} 題</span><h2 class="q-title">${esc(q.q)}</h2>
+      <div class="opts">${q.o.map((o,k)=>`<button class="opt ${A.mcq[A.qi]===k?"sel":""}" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn btn-ghost" id="a-prev" ${A.qi===0?"disabled":""}>${icon("left")} 上一題</button><button class="btn btn-pri" id="a-next" ${A.mcq[A.qi]<0?"disabled":""}>${A.qi===MCQ.length-1?"下一部分":"下一題"} ${icon("right")}</button></div>`);
+      $$(".opt").forEach(b=>b.onclick=()=>{A.mcq[A.qi]=+b.dataset.k;render();setTimeout(()=>{if(A.qi<MCQ.length-1){A.qi++;render()}},250)});
+      $("#a-prev").onclick=()=>{A.qi--;render()};
+      $("#a-next").onclick=()=>{if(A.qi<MCQ.length-1){A.qi++}else{A.step=3}render()};
+    }else if(A.step===3){
+      shell(`<span class="eyebrow">Part 3 / 4 · Read Aloud</span><h2 class="q-title">撳咪高峰，清楚咁讀出以下段落</h2>
+      <div class="readbox" id="a-read">${esc(READ_TEXT)}</div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-sm" id="a-listen">${icon("play")} 聽示範（建議讀完先聽）</button></div>
+      <div class="rec"><button class="mic" id="a-mic">${icon("mic")}</button><div class="rec-meta"><div class="timer" id="a-t">0:00</div><div class="faint" style="font-size:13px" id="a-st">撳一下開始，讀完再撳一下停止</div></div></div>
+      <div class="live" id="a-live" data-ph="辨識到嘅內容會喺度顯示…"></div>
+      <div id="a-res"></div>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn btn-ghost" id="a-skip">${SR?"跳過呢部分":"我冇得用語音辨識，跳過"}</button><button class="btn btn-pri" id="a-next" ${A.read?"":"disabled"}>下一步 ${icon("right")}</button></div>`);
+      $("#a-listen").onclick=()=>speak(READ_TEXT,.95);
+      let sess=null;
+      $("#a-mic").onclick=async()=>{
+        if(!SR){toast(micError({error:"unsupported"}));return}
+        if(!sess){sess=new Session({onTick:s=>$("#a-t").textContent=fmt(s),onText:t=>$("#a-live").textContent=t,onError:e=>{toast(micError(e))}});activeSession=sess;await sess.start();$("#a-mic").classList.add("on");$("#a-mic").innerHTML=icon("stop");$("#a-st").textContent="錄緊音…讀完撳停止"}
+        else{const r=await sess.stop();sess=null;activeSession=null;$("#a-mic").classList.remove("on");$("#a-mic").innerHTML=icon("mic");$("#a-st").textContent="想再試可以再撳";
+          const c=compare(READ_TEXT,r.text);A.read={score:c.score};$("#a-read").innerHTML=c.html;
+          $("#a-res").innerHTML=`<div class="row" style="margin-top:12px"><span class="chip ${c.score>.85?"ok":c.score>.6?"warn":"bad"}">準確度 ${Math.round(c.score*100)}%</span><span class="faint" style="font-size:13px">紅色底線 = 辨識唔到嘅字，可以留意發音</span></div>`;
+          $("#a-next").disabled=false}
+      };
+      $("#a-skip").onclick=()=>{A.read={score:null};A.step=4;render()};
+      $("#a-next").onclick=()=>{A.step=4;render()};
+    }else if(A.step===4){
+      shell(`<span class="eyebrow">Part 4 / 4 · Free Talk</span><h2 class="q-title">${esc(TALK_PROMPT)}</h2>
+      <p class="muted">用英文介紹自己同你喺IT做咩工，盡量講夠 60 秒。唔使完美，講得自然就得。</p>
+      <div class="rec"><button class="mic" id="a-mic">${icon("mic")}</button><div class="rec-meta"><div class="timer" id="a-t">0:00 <small>/ 1:00</small></div><div class="bar acc"><i id="a-bar" style="width:0"></i></div></div></div>
+      <div class="live" id="a-live" data-ph="辨識到嘅內容會喺度顯示…"></div><div id="a-res"></div>
+      <div id="a-selfrate" class="${SR?"hidden":""}" style="margin-top:14px"><b style="font-weight:600">你覺得自己講得幾流利？</b><div class="scale">${SCALE.map((s,k)=>`<button data-k="${k+1}">${s}</button>`).join("")}</div></div>
+      <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn btn-pri" id="a-next" ${A.talk?"":"disabled"}>睇結果 ${icon("right")}</button></div>`);
+      let sess=null;
+      $$("#a-selfrate button").forEach(b=>b.onclick=()=>{$$("#a-selfrate button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");A.talk={self:+b.dataset.k};$("#a-next").disabled=false});
+      $("#a-mic").onclick=async()=>{
+        if(!sess){sess=new Session({onTick:s=>{$("#a-t").innerHTML=fmt(s)+" <small>/ 1:00</small>";$("#a-bar").style.width=Math.min(100,s/60*100)+"%";if(s>=75)$("#a-mic").click()},onText:t=>$("#a-live").textContent=t,onError:e=>toast(micError(e))});activeSession=sess;await sess.start();$("#a-mic").classList.add("on");$("#a-mic").innerHTML=icon("stop")}
+        else{const s0=sess;sess=null;const r=await s0.stop();activeSession=null;$("#a-mic").classList.remove("on");$("#a-mic").innerHTML=icon("mic");
+          const an=analyze(r.text,r.secs);
+          if(SR&&an.words>0){A.talk=an;addRecord({day:0,type:"assess",secs:an.secs,words:an.words,wpm:an.wpm,fillers:an.fillers,uniq:an.uniq,text:r.text});
+            $("#a-res").innerHTML=`<div class="stats"><div class="stat"><b>${fmt(an.secs)}</b><span>講咗</span></div><div class="stat"><b>${an.words}</b><span>字數</span></div><div class="stat"><b>${an.wpm}</b><span>每分鐘字數</span></div><div class="stat"><b>${an.uniq}</b><span>唔同詞彙</span></div></div>`+(r.audioUrl?`<audio controls src="${r.audioUrl}"></audio>`:"");
+            $("#a-next").disabled=false}
+          else{$("#a-selfrate").classList.remove("hidden");if(r.audioUrl)$("#a-res").innerHTML=`<audio controls src="${r.audioUrl}"></audio>`;toast("辨識唔到內容，請自評或者再試")}
+        }
+      };
+      $("#a-next").onclick=()=>{A.step=5;render()};
+    }else{
+      const selfAvg=A.self.reduce((a,b)=>a+b,0)/4;
+      const sSelf=(selfAvg-1)/3*20;
+      const correct=A.mcq.filter((x,i)=>x===MCQ[i].a).length;const sMcq=correct/MCQ.length*35;
+      const sRead=A.read&&A.read.score!=null?A.read.score*20:sSelf;
+      let sTalk;if(A.talk&&A.talk.words!=null)sTalk=Math.min(A.talk.wpm/120,1)*12+Math.min(A.talk.words/110,1)*6+Math.min(A.talk.uniq/60,1)*7;else sTalk=((A.talk&&A.talk.self||selfAvg)-1)/3*25;
+      const total=Math.round(sSelf+sMcq+sRead+sTalk);
+      const level=total<45?1:total<72?2:3;
+      const first=!S.assessments.length;const prev=S.assessments[S.assessments.length-1];
+      S.assessments.push({date:ymd(),score:total,level,b:{self:Math.round(sSelf),mcq:Math.round(sMcq),read:Math.round(sRead),talk:Math.round(sTalk)},correct,wpm:A.talk&&A.talk.wpm||null});
+      const oldLevel=S.level;S.level=level;S.startDate=S.startDate||ymd();save();
+      const C=2*Math.PI*64;
+      shell(`<div style="text-align:center"><span class="eyebrow">你的評估結果</span>
+        <div class="score-ring" style="margin-top:16px"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="hsl(40 20% 92%)" stroke-width="12"/><circle cx="75" cy="75" r="64" fill="none" stroke="hsl(174 62% 28%)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-total/100)}" style="transition:stroke-dashoffset 1s"/></svg><div class="v"><div><b>${total}</b><span class="faint" style="font-size:12px">/ 100</span></div></div></div>
+        <h2 class="q-title" style="margin-bottom:4px">${LV[level].name} <span class="faint" style="font-size:15px">(${LV[level].cefr})</span></h2>
+        <p class="muted">${LV[level].desc}</p>
+        ${prev?`<p style="margin-top:8px"><span class="chip ${total>=prev.score?"ok":"warn"}">對比上次 ${prev.score} 分：${total>=prev.score?"+":""}${total-prev.score}</span></p>`:""}
+      </div>
+      <div class="breakdown">
+        ${[["自我評估",sSelf,20],["職場英文理解 ("+correct+"/10)",sMcq,35],["朗讀準確度",sRead,20],["即興表達（語速/詞彙）",sTalk,25]].map(([l,v,m])=>`<div><div class="lbl"><span>${l}</span><span class="faint">${Math.round(v)} / ${m}</span></div><div class="bar"><i style="width:${v/m*100}%"></i></div></div>`).join("")}
+      </div>
+      <div class="notice info">${icon("info")}<div>你每日嘅口語挑戰目標係講 <b>${fmt(LV[level].talk)}</b>，示範語速 ${LV[level].rate}x。之後可以喺「設定」隨時調整程度。${!first&&oldLevel!==level?"程度已由 "+LV[oldLevel].name+" 更新為 "+LV[level].name+"。":""}</div></div>
+      <div class="row" style="margin-top:20px;justify-content:center"><button class="btn btn-pri btn-lg" id="a-done">${first?"開始 Day 1":"返回今日任務"} ${icon("right")}</button></div>`);
+      $("#a-done").onclick=()=>{location.hash="#/today"};
+    }
+  }
+  render();
+}
+
+/* ========== day view ========== */
+function viewDay(V,n){
+  if(!unlocked(n)){location.hash="#/today";return}
+  const i=dayInfo(n),D=dayState(n),lv=LV[S.level];
+  const steps=i.type==="roleplay"?3:3;
+  const doneSteps=()=>Object.keys(D.steps).filter(k=>D.steps[k]).length;
+  dayTimer=setInterval(()=>{if(document.visibilityState==="visible"&&(D.secs||0)<3600){D.secs=(D.secs||0)+5;save()}},5000);
+  const est=i.type==="lesson"?"15–20":i.type==="roleplay"?"15–25":"15–20";
+  V.innerHTML=`
+  <div class="day-nav"><a class="btn btn-ghost btn-sm" href="#/day/${n-1}" ${n<=1?'style="visibility:hidden"':""}>${icon("left")} Day ${n-1}</a>
+  ${unlocked(n+1)&&n<TOTAL?`<a class="btn btn-ghost btn-sm" href="#/day/${n+1}">Day ${n+1} ${icon("right")}</a>`:`<span></span>`}</div>
+  <section class="card day-hero">
+    <span class="eyebrow">Week ${i.w} · Day ${i.d} — ${esc(i.W.t)}</span>
+    <h1>${esc(dayTitle(i))}</h1>
+    <p class="zh">${esc(dayZh(i))}</p>
+    <div class="meta"><span class="chip">Day ${n} / ${TOTAL}</span><span class="chip">約 ${est} 分鐘</span><span class="chip">${lv.name}</span>${D.done?`<span class="chip">✓ 已完成</span>`:""}</div>
+    <div class="bar"><i id="d-bar" style="width:${doneSteps()/steps*100}%"></i></div>
+  </section>
+  ${n===currentDay()&&doneCount()>0&&!D.done&&Object.values(S.days).some(d=>d.done&&d.date===ymd())?`<div class="notice info" style="margin-bottom:16px">${icon("info")}<div>你今日已經完成咗一課，好叻！可以繼續做落去，但每日一課、持續練習效果最好。</div></div>`:""}
+  ${i.d===7&&(i.w===6||i.w===12)?`<div class="notice" style="margin-bottom:16px">${icon("star")}<div><b>${i.w===6?"中期":"期末"}評估時間！</b> 建議今日重做一次程度評估，睇吓自己進步咗幾多。<div style="margin-top:8px"><a class="btn btn-sm btn-acc" href="#/assess" id="d-reassess">重做程度評估</a></div></div></div>`:""}
+  <div class="steps" id="d-steps"></div>`;
+  const box=$("#d-steps");
+  const card=(k,title,zh,mins)=>{const s=document.createElement("section");s.className="step"+(D.steps[k]?" is-done":"");s.id="step-"+k;s.innerHTML=`<header class="step-h"><div class="step-num">${D.steps[k]?icon("check"):k}</div><div class="step-tt"><h3>${title}</h3><p>${zh}</p></div><span class="step-min">≈ ${mins} 分鐘</span></header><div class="step-b"></div>`;box.appendChild(s);return $(".step-b",s)};
+  const mark=k=>{if(D.steps[k])return;D.steps[k]=true;save();const s=$("#step-"+k);if(s){s.classList.add("is-done");$(".step-num",s).innerHTML=icon("check")}$("#d-bar").style.width=doneSteps()/steps*100+"%"};
+
+  if(i.type==="lesson"){
+    mountPhrases(card(1,"學 4 句實用句子","聽示範 → 跟住讀，系統會幫你評分","5–7"),i.L.p,()=>mark(1),n);
+    mountTalk(card(2,"口語挑戰","用今日學嘅句子回答情境題，講夠目標時間","8–12"),{q:i.L.q,qz:i.L.qz,s:i.L.s,target:lv.talk,phrases:i.L.p.map(p=>p[0]),n,type:"talk",onDone:()=>mark(2)});
+  }else if(i.type==="roleplay"){
+    const warm=i.W.d.map(l=>l.p[0]);
+    mountPhrases(card(1,"熱身：重溫本週重點句","每課揀一句，跟讀熱身","4–6"),warm,()=>mark(1),n);
+    mountRoleplay(card(2,"角色扮演："+i.W.rp.t,i.W.rp.z+" — 聽對方講，用英文回應","8–15"),i.W.rp,n,()=>mark(2));
+  }else{
+    const rev=[];i.W.d.forEach(l=>{rev.push(l.p[1]);rev.push(l.p[3])});
+    mountPhrases(card(1,"複習：本週 10 句","快速跟讀，鞏固記憶","5–7"),rev,()=>mark(1),n);
+    mountTalk(card(2,"每週演講","用本週學過嘅句子，講一段較長嘅內容","8–12"),{q:i.W.rv,qz:"盡量用到本週學過嘅最少 3–5 句。"+(i.W.z?"（主題："+i.W.z+"）":""),s:null,target:lv.review,phrases:i.W.d.flatMap(l=>l.p.map(p=>p[0])),n,type:"review",onDone:()=>mark(2)});
+  }
+  mountReflect(card(3,"反思 & 完成","記低今日感覺，完成打卡","1–2"),n,i,()=>D.steps[1]&&D.steps[2]);
+}
+
+function mountPhrases(el,phrases,onAll,n){
+  const list=phrases.map(p=>Array.isArray(p)?p:[p,""]);
+  const tried=new Set();
+  el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="faint" style="font-size:13px">每句：${icon("play").replace("<svg",'<svg style="width:14px;height:14px;vertical-align:-2px"')} 聽 → ${icon("mic").replace("<svg",'<svg style="width:14px;height:14px;vertical-align:-2px"')} 跟讀。準確度 85% 以上就好好！</span>
+  <label class="faint" style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="zh-tg" ${S.showZh?"checked":""}> 顯示中文</label></div>
+  <div class="phrases">${list.map((p,k)=>`<div class="phrase" id="ph-${k}"><span class="idx">${k+1}</span><div><div class="en">${esc(F(p[0]))}</div>${p[1]?`<div class="zh ${S.showZh?"":"hidden"}">${esc(F(p[1]))}</div>`:""}<div class="res"></div></div>
+  <div class="acts"><button class="icon-btn" data-a="play" data-k="${k}" title="聽">${icon("play")}</button><button class="icon-btn" data-a="slow" data-k="${k}" title="慢速">${icon("slow")}</button><button class="icon-btn" data-a="rec" data-k="${k}" title="跟讀">${icon("mic")}</button></div></div>`).join("")}</div>
+  <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn btn-sm" id="ph-all">${icon("play")} 連續播放全部</button><button class="btn btn-sm btn-ghost" id="ph-manual">冇咪高峰？我已大聲讀咗 ✓</button></div>`;
+  $("#zh-tg",el).onchange=e=>{S.showZh=e.target.checked;save();$$(".phrase .zh",el).forEach(z=>z.classList.toggle("hidden",!S.showZh))};
+  const check=()=>{if(tried.size>=list.length)onAll()};
+  $$("[data-a]",el).forEach(b=>b.onclick=async()=>{
+    const k=+b.dataset.k,p=list[k],row=$("#ph-"+k,el);
+    if(b.dataset.a==="play")return speak(p[0]);
+    if(b.dataset.a==="slow")return speak(p[0],.65);
+    if(b.classList.contains("rec")){try{listenOnce.cur&&listenOnce.cur.stop()}catch(e){}return}
+    if(TTS)TTS.cancel();
+    b.classList.add("rec");b.innerHTML=icon("stop");$(".res",row).innerHTML=`<span class="faint">聽緊…請讀出呢句</span>`;
+    try{
+      const said=await listenOnce(t=>$(".res",row).innerHTML=`<span class="faint">${esc(t)}</span>`);
+      const c=compare(p[0],said);const pc=Math.round(c.score*100);
+      const key=p[0];S.phrase[key]=Math.max(S.phrase[key]||0,pc);save();
+      $(".en",row).innerHTML=c.html;
+      $(".res",row).innerHTML=said?`<span class="chip ${pc>=85?"ok":pc>=60?"warn":"bad"}">${pc}% ${pc>=85?"Excellent!":pc>=60?"Good, 再順啲":"再試一次"}</span> <span class="faint" style="font-size:13px">你讀咗：「${esc(said)}」</span>`:`<span class="chip bad">聽唔到聲，再試吓</span>`;
+      if(said){tried.add(k);row.classList.add("tried");check()}
+    }catch(e){$(".res",row).innerHTML=`<span class="chip bad">${esc(micError(e))}</span>`}
+    finally{b.classList.remove("rec");b.innerHTML=icon("mic")}
+  });
+  $("#ph-all",el).onclick=()=>{let k=0;const next=()=>{if(k>=list.length)return;const p=list[k++];speak(p[0],undefined,()=>setTimeout(next,900))};next()};
+  $("#ph-manual",el).onclick=()=>{list.forEach((_,k)=>{tried.add(k);$("#ph-"+k,el).classList.add("tried")});check();toast("好！記住要讀出聲 💪")};
+}
+
+function feedback(an,target){
+  const out=[];
+  if(an.secs<target*.6)out.push(["w",`講咗 ${fmt(an.secs)}，目標係 ${fmt(target)}。試吓加多個例子或者原因（because… / for example…）去延長。`]);
+  else out.push(["",`講咗 ${fmt(an.secs)}，達到目標時間 👍`]);
+  if(an.words>0){
+    if(an.wpm<80)out.push(["w",`語速 ${an.wpm} 字/分鐘偏慢。唔使急，但盡量唔好停太耐 —— 唔識嘅字可以換個講法。`]);
+    else if(an.wpm<=165)out.push(["",`語速 ${an.wpm} 字/分鐘，屬於自然範圍（母語人士開會大約 120–150）。`]);
+    else out.push(["w",`語速 ${an.wpm} 字/分鐘有啲快，開會時慢少少、清楚啲會更專業。`]);
+    if(an.fillers>=4)out.push(["b",`偵測到 ${an.fillers} 個 filler（um / like / actually…）。試吓用短暫停頓代替。`]);
+    else out.push(["",`Filler words：${an.fillers} 個，控制得好。`]);
+    const ratio=an.uniq/Math.max(1,an.words);
+    if(an.words>40&&ratio<.45)out.push(["w","用字重複比較多，試吓用同義詞，例如 problem → issue，fix → resolve。"]);
+  }
+  return out;
+}
+
+function mountTalk(el,o){
+  const lv=S.level;const D=dayState(o.n);
+  const showSampleFirst=lv===1;
+  el.innerHTML=`<div class="prompt"><span class="eyebrow">Your Task</span><p class="prompt-en">${esc(F(o.q))}</p><p class="prompt-zh">${esc(F(o.qz))}</p>
+    ${lv===3?`<p class="challenge"><b>進階挑戰：</b>唔睇示範、加入一個具體例子，再用一條問題結尾。</p>`:""}
+    <div class="use-list" id="t-use">${o.phrases.slice(0,o.type==="review"?20:6).map((p,k)=>`<span class="chip" data-k="${k}">${esc(F(p))}</span>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="btn btn-sm" id="t-hear">${icon("play")} 聽題目</button>${o.s?`<button class="btn btn-sm" id="t-show">${icon("eye")} ${showSampleFirst?"收起":"睇"}示範答案</button>`:""}</div>
+    ${o.s?`<div class="sample ${showSampleFirst?"":"hidden"}" id="t-sample">${esc(F(o.s))}<div class="row" style="margin-top:10px"><button class="btn btn-sm" id="t-ps">${icon("play")} 聽示範</button><span class="faint" style="font-size:12.5px">${lv===1?"建議：先跟住示範講一次，再用自己嘅內容講。":"建議：試完自己講先睇。"}</span></div></div>`:""}
+  </div>
+  <div class="rec"><button class="mic" id="t-mic" title="開始/停止錄音">${icon("mic")}</button>
+    <div class="rec-meta"><div class="timer" id="t-t">0:00 <small>/ 目標 ${fmt(o.target)}</small></div><div class="bar acc"><i id="t-bar" style="width:0"></i></div></div></div>
+  <div class="live" id="t-live" data-ph="撳咪高峰開始講，你講嘅內容會即時顯示…"></div>
+  <div id="t-res"></div>`;
+  $("#t-hear",el).onclick=()=>speak(o.q);
+  if(o.s){$("#t-show",el).onclick=()=>{const s=$("#t-sample",el);s.classList.toggle("hidden");$("#t-show",el).innerHTML=icon("eye")+(s.classList.contains("hidden")?" 睇":" 收起")+"示範答案"};$("#t-ps",el).onclick=()=>speak(o.s)}
+  let sess=null;
+  const mic=$("#t-mic",el);
+  mic.onclick=async()=>{
+    if(!sess){
+      if(TTS)TTS.cancel();
+      sess=new Session({onTick:s=>{$("#t-t",el).innerHTML=fmt(s)+` <small>/ 目標 ${fmt(o.target)}</small>`;$("#t-bar",el).style.width=Math.min(100,s/o.target*100)+"%";if(s>=o.target*2.5)mic.click()},onText:t=>{$("#t-live",el).textContent=t},onError:e=>toast(micError(e))});
+      activeSession=sess;await sess.start();
+      if(sess.micErr&&!SR){toast(micError({error:"not-allowed"}));sess.running=false;clearInterval(sess.tick);sess=null;activeSession=null;return}
+      mic.classList.add("on");mic.innerHTML=icon("stop");$("#t-res",el).innerHTML="";
+    }else{
+      const s0=sess;sess=null;mic.classList.remove("on");mic.innerHTML=icon("mic");
+      const r=await s0.stop();activeSession=null;
+      const an=analyze(r.text,r.secs,o.phrases);
+      $$("#t-use .chip",el).forEach(c=>{const p=o.phrases[+c.dataset.k];c.classList.toggle("ok",an.used.includes(p))});
+      const fb=feedback(an,o.target);
+      if(an.used.length)fb.push(["",`用到今日 ${an.used.length} 句目標句子 ✓`]);else if(an.words>0)fb.push(["w","未偵測到今日嘅目標句子，下次試吓刻意用 1–2 句。"]);
+      if(r.secs>=3)addRecord({day:o.n,type:o.type,secs:an.secs,words:an.words,wpm:an.wpm,fillers:an.fillers,uniq:an.uniq,used:an.used.length,text:r.text});
+      $("#t-res",el).innerHTML=`${SR&&an.words?`<div class="stats"><div class="stat"><b>${fmt(an.secs)}</b><span>講話時間</span></div><div class="stat"><b>${an.words}</b><span>字數</span></div><div class="stat"><b>${an.wpm}</b><span>字 / 分鐘</span></div><div class="stat"><b>${an.fillers}</b><span>Filler words</span></div></div>`:`<p class="faint" style="margin-top:12px">${SR?"辨識唔到內容（可能太細聲或者冇允許咪高峰），可以重聽錄音自我檢查。":"已錄音，可以重聽自我檢查。"}</p>`}
+        ${r.audioUrl?`<audio controls src="${r.audioUrl}"></audio>`:""}
+        <ul class="fb">${fb.map(([c,t])=>`<li class="${c}"><i></i><span>${t}</span></li>`).join("")}</ul>
+        <div class="row" style="margin-top:12px"><span class="faint" style="font-size:13px">${icon("redo").replace("<svg",'<svg style="width:14px;height:14px;vertical-align:-2px"')} 想再講好啲？再撳咪高峰重新挑戰。</span></div>`;
+      if(r.secs>=Math.min(20,o.target*.4))o.onDone();else toast("講多少少（最少 "+Math.min(20,Math.round(o.target*.4))+" 秒）先算完成呢步");
+    }
+  };
+}
+
+function mountRoleplay(el,rp,n,onDone){
+  let idx=0;
+  el.innerHTML=`<div class="prompt"><span class="eyebrow">Scenario</span><p class="prompt-en">${esc(rp.t)}</p><p class="prompt-zh">${esc(rp.z)}。對方會講 ${rp.turns.length} 句，你每句用英文回應。撳咪高峰開始講，講完再撳停止。</p>
+  <div class="row" style="margin-top:12px"><button class="btn btn-sm btn-pri" id="rp-go">開始 Role-play ${icon("right")}</button></div></div>
+  <div class="thread" id="rp-th"></div><div id="rp-ctl"></div>`;
+  const th=$("#rp-th",el),ctl=$("#rp-ctl",el);
+  const addB=(cls,who,html)=>{const b=document.createElement("div");b.className="bubble "+cls;b.innerHTML=(who?`<span class="who">${who}</span>`:"")+html;th.appendChild(b);b.scrollIntoView({behavior:"smooth",block:"nearest"});return b};
+  const turn=()=>{
+    const [them,hint,sample]=rp.turns[idx];
+    addB("them","Them",esc(F(them))+` <button class="icon-btn" style="width:30px;height:30px;vertical-align:middle;margin-left:4px" data-say>${icon("play")}</button>`);
+    $$("[data-say]",th).pop().onclick=()=>speak(them);
+    speak(them);
+    ctl.innerHTML=`<p class="hint" style="margin-top:12px">💡 提示：${esc(hint)}</p><div class="rec"><button class="mic" id="rp-mic">${icon("mic")}</button><div class="rec-meta"><div class="timer" id="rp-t">0:00</div><div class="faint" style="font-size:13px">輪到你回應（第 ${idx+1} / ${rp.turns.length} 句）</div></div></div><div class="live" id="rp-live" data-ph="你講嘅嘢會喺度顯示…"></div>`;
+    let sess=null;const mic=$("#rp-mic",ctl);
+    mic.onclick=async()=>{
+      if(!sess){if(TTS)TTS.cancel();sess=new Session({onTick:s=>{$("#rp-t",ctl).textContent=fmt(s);if(s>60)mic.click()},onText:t=>$("#rp-live",ctl).textContent=t,onError:e=>toast(micError(e))});activeSession=sess;await sess.start();mic.classList.add("on");mic.innerHTML=icon("stop")}
+      else{const s0=sess;sess=null;mic.classList.remove("on");mic.innerHTML=icon("mic");const r=await s0.stop();activeSession=null;
+        const an=analyze(r.text,r.secs);
+        addB("me","You",r.text?esc(r.text):"<i>(已錄音)</i>"+(r.audioUrl?"":""));
+        if(r.audioUrl){const a=document.createElement("audio");a.controls=true;a.src=r.audioUrl;a.style.maxWidth="86%";a.style.marginLeft="auto";a.style.display="block";th.appendChild(a)}
+        const tb=addB("tip","可以咁講",esc(F(sample))+` <button class="icon-btn" style="width:30px;height:30px;vertical-align:middle;margin-left:4px">${icon("play")}</button>`);
+        $("button",tb).onclick=()=>speak(sample);
+        if(r.secs>=2)addRecord({day:n,type:"roleplay",secs:an.secs,words:an.words,wpm:an.wpm,fillers:an.fillers,uniq:an.uniq,text:r.text});
+        idx++;
+        if(idx<rp.turns.length){ctl.innerHTML=`<div class="row" style="margin-top:14px"><button class="btn btn-pri" id="rp-next">下一句 ${icon("right")}</button><button class="btn btn-ghost" id="rp-again">${icon("redo")} 重講呢句</button></div>`;$("#rp-next",ctl).onclick=turn;$("#rp-again",ctl).onclick=()=>{idx--;turn()}}
+        else{ctl.innerHTML=`<div class="notice info" style="margin-top:14px">${icon("check")}<div><b>Role-play 完成！</b> 想再進步？撳「再玩一次」，今次唔睇提示。<div style="margin-top:8px"><button class="btn btn-sm" id="rp-re">${icon("redo")} 再玩一次</button></div></div></div>`;$("#rp-re",ctl).onclick=()=>{idx=0;th.innerHTML="";turn()};onDone()}
+      }
+    };
+  };
+  $("#rp-go",el).onclick=e=>{e.target.closest(".row").remove();turn()};
+}
+
+function mountReflect(el,n,i,ready){
+  const D=dayState(n);
+  const labels=["好緊張","有啲難","OK","幾有信心","好有信心"];
+  el.innerHTML=`<b style="font-weight:600">今日講英文有幾有信心？</b>
+  <div class="conf">${labels.map((l,k)=>`<button data-c="${k+1}" class="${D.conf===k+1?"sel":""}"><b>${k+1}</b>${l}</button>`).join("")}</div>
+  <label class="field">今日學到 / 想記低嘅嘢（可選）<textarea id="rf-note" rows="2" placeholder="e.g. 'I'm tied up' = 我好忙；下次開會試吓用">${esc(D.note||"")}</textarea></label>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <span class="faint" style="font-size:13px">${D.done?"✓ 已於 "+D.date+" 完成":""}</span>
+    <button class="btn btn-acc btn-lg" id="rf-done">${D.done?"更新紀錄":"完成 Day "+n} ${icon("check")}</button></div>`;
+  $$(".conf button",el).forEach(b=>b.onclick=()=>{D.conf=+b.dataset.c;save();$$(".conf button",el).forEach(x=>x.classList.toggle("sel",x===b))});
+  $("#rf-note",el).oninput=e=>{D.note=e.target.value;save()};
+  $("#rf-done",el).onclick=()=>{
+    if(!D.conf){toast("揀一揀今日嘅信心指數先");return}
+    if(!ready()&&!D.done&&!confirm("仲有步驟未完成，確定要完成今日？"))return;
+    const first=!D.done;D.done=true;D.steps[3]=true;D.date=D.date||ymd();save();
+    const s=$("#step-3");if(s){s.classList.add("is-done");$(".step-num",s).innerHTML=icon("check")}
+    if(first)celebrate(n);else toast("已更新");
+  };
+}
+
+function celebrate(n){
+  const st=streak();const todayRecs=S.records.filter(r=>r.day===n);const spoke=todayRecs.reduce((a,r)=>a+(r.secs||0),0);
+  const m=document.createElement("div");m.className="modal";
+  const last=n===TOTAL;
+  m.innerHTML=`<div class="card"><div class="burst">${icon(last?"star":"check")}</div>
+  <h2>${last?"恭喜完成 90 日課程！🎉":"Day "+n+" 完成！"}</h2>
+  <p class="muted">${last?"你已經完成全部 84 課。記得重做評估，睇吓自己嘅進步！":["Great job! 每日一點點，三個月後會好唔同。","Well done! Consistency is the key.","Nice work! 你今日又行前咗一步。"][n%3]}</p>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>${st}</b><span>連續日數</span></div><div class="stat"><b>${fmt(spoke)}</b><span>今日講咗</span></div><div class="stat"><b>${doneCount()}/${TOTAL}</b><span>總進度</span></div></div>
+  <div class="row" style="justify-content:center;margin-top:8px"><a class="btn btn-ghost" href="#/progress" id="cel-prog">睇進度</a>${last?`<a class="btn btn-pri" href="#/assess">期末評估</a>`:`<a class="btn btn-pri" href="#/day/${n+1}" id="cel-next">預覽 Day ${n+1} ${icon("right")}</a>`}</div></div>`;
+  document.body.appendChild(m);
+  m.onclick=e=>{if(e.target===m||e.target.closest("a"))m.remove()};
+}
+
+/* ========== course ========== */
+function viewCourse(V){
+  const cur=currentDay(),dc=doneCount();
+  V.innerHTML=`<div class="course-head"><div><span class="eyebrow">3-Month Curriculum</span><h1>12 週課程地圖</h1><p class="muted">每週 5 課主題 + 1 次角色扮演 + 1 次複習演講</p></div>
+  <div style="min-width:220px"><div class="row" style="justify-content:space-between;font-size:13px"><span class="muted">總進度</span><b>${dc} / ${TOTAL}</b></div><div class="bar" style="margin-top:6px"><i style="width:${dc/TOTAL*100}%"></i></div></div></div>
+  <div class="weeks">${WEEKS.map((W,wi)=>{
+    const w=wi+1,days=[...Array(7)].map((_,k)=>wi*7+k+1);const wd=days.filter(d=>S.days[d]&&S.days[d].done).length;
+    const isCur=days.includes(cur);
+    return `<details class="week ${isCur?"cur":""} ${wd===7?"done":""}" ${isCur?"open":""}><summary><div class="wk-n"><small>WEEK</small>${w}</div><div class="wk-t"><h3>${esc(W.t)}</h3><p>${esc(W.z)} · ${esc(W.g)}</p></div><div class="dots">${days.map(d=>`<i class="${S.days[d]&&S.days[d].done?"d":d===cur?"c":""}"></i>`).join("")}</div></summary>
+    <div class="day-list">${days.map(d=>{const i=dayInfo(d);const ok=unlocked(d);const done=S.days[d]&&S.days[d].done;return `<a class="day-row ${ok?"":"locked"}" href="#/day/${d}"><span class="dn">Day ${d}</span><span class="tt"><b>${esc(dayTitle(i))}</b><span>${esc(dayZh(i))}</span></span>${done?`<span class="chip ok">${icon("check")}</span>`:d===cur?`<span class="chip acc">今日</span>`:ok?"":icon("lock")}</a>`}).join("")}</div></details>`}).join("")}</div>`;
+}
+
+/* ========== progress ========== */
+function lineChart(pts,opt={}){
+  if(pts.length<2)return`<div class="empty">${opt.empty||"完成多啲練習就會見到趨勢圖"}</div>`;
+  const W=640,H=opt.h||170,pl=34,pr=12,pt=14,pb=24;
+  const max=opt.max||Math.max(10,Math.ceil(Math.max(...pts.map(p=>p.y))*1.15/10)*10);
+  const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Y=v=>H-pb-(v/max)*(H-pt-pb);
+  const line=pts.map((p,i)=>`${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ");
+  const color=opt.color||"hsl(174 62% 28%)";
+  const id="g"+Math.random().toString(36).slice(2,7);
+  const grid=[0,.5,1].map(f=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="hsl(40 14% 88%)" stroke-dasharray="3 4"/><text x="${pl-6}" y="${Y(max*f)+4}" text-anchor="end">${Math.round(max*f)}</text>`).join("");
+  const band=opt.band?`<rect x="${pl}" width="${W-pl-pr}" y="${Y(opt.band[1])}" height="${Y(opt.band[0])-Y(opt.band[1])}" fill="hsl(150 50% 50%/.08)"/>`:"";
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${band}${grid}
+  <path d="M${X(0)},${H-pb} L${line.split(" ").join(" L")} L${X(pts.length-1)},${H-pb} Z" fill="url(#${id})"/>
+  <polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="#fff" stroke="${color}" stroke-width="2"><title>${esc(p.l)}: ${p.y}</title></circle>`).join("")}
+  <text x="${pl}" y="${H-6}">${esc(pts[0].l)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${esc(pts[pts.length-1].l)}</text></svg>`;
+}
+function viewProgress(V){
+  const dc=doneCount(),st=streak(),cur=currentDay();
+  const totalSecs=Object.values(S.days).reduce((a,d)=>a+(d.secs||0),0);
+  const speakSecs=S.records.reduce((a,r)=>a+(r.secs||0),0);
+  const talks=S.records.filter(r=>(r.type==="talk"||r.type==="review"||r.type==="assess")&&r.wpm>0);
+  const avgW=talks.length?Math.round(talks.slice(-10).reduce((a,r)=>a+r.wpm,0)/Math.min(10,talks.length)):0;
+  const wpmPts=talks.slice(-30).map(r=>({y:r.wpm,l:r.day?"Day "+r.day:"評估"}));
+  const fillPts=talks.slice(-30).map(r=>({y:Math.round((r.fillers||0)/Math.max(1,r.secs/60)*10)/10,l:r.day?"Day "+r.day:"評估"}));
+  const confPts=Object.entries(S.days).filter(([,d])=>d.done&&d.conf).sort((a,b)=>a[0]-b[0]).map(([k,d])=>({y:d.conf,l:"Day "+k}));
+  const lenPts=talks.slice(-30).map(r=>({y:r.secs,l:r.day?"Day "+r.day:"評估"}));
+  V.innerHTML=`<div class="course-head"><div><span class="eyebrow">Your Progress</span><h1>${esc(nm())} 嘅學習進度</h1><p class="muted">開始日期：${S.startDate||"—"} · 目前程度：${LV[S.level].name}</p></div>
+  <a class="btn btn-pri" href="#/today">${icon("right")} 去今日任務（Day ${cur}）</a></div>
+  <div class="kpis">
+    <div class="card kpi"><span>已完成</span><b>${dc}<small> / ${TOTAL} 日</small></b><div class="bar" style="margin-top:10px"><i style="width:${dc/TOTAL*100}%"></i></div></div>
+    <div class="card kpi"><span>連續練習</span><b>${st}<small> 日 🔥</small></b></div>
+    <div class="card kpi"><span>開口講咗</span><b>${Math.round(speakSecs/60)}<small> 分鐘</small></b><span class="faint" style="font-size:12px">總學習 ${Math.round(totalSecs/60)} 分鐘</span></div>
+    <div class="card kpi"><span>平均語速（近 10 次）</span><b>${avgW||"—"}<small> wpm</small></b></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="sec-t"><h2>84 日打卡</h2><span class="faint" style="font-size:12px">顏色越深 = 信心越高</span></div>
+      <div class="heat"><span></span>${["D1","D2","D3","D4","D5","RP","RV"].map(x=>`<span style="text-align:center">${x}</span>`).join("")}
+      ${WEEKS.map((W,wi)=>`<span class="wl">W${wi+1}</span>`+[...Array(7)].map((_,k)=>{const d=wi*7+k+1;const s=S.days[d];const c=s&&s.done?(s.conf>=4?"d3":s.conf>=3?"d2":"d1"):d===cur?"cur":"";return `<a href="${unlocked(d)?"#/day/"+d:"javascript:void 0"}" class="${c}" title="Day ${d}${s&&s.done?" ✓ "+s.date:""}"></a>`}).join("")).join("")}</div></div>
+    <div class="card"><div class="sec-t"><h2>語速趨勢</h2><span class="faint" style="font-size:12px">字/分鐘 · 綠區 = 自然 110–150</span></div>${lineChart(wpmPts,{band:[110,150],empty:"完成口語挑戰後就會見到語速變化"})}</div>
+    <div class="card"><div class="sec-t"><h2>講話長度</h2><span class="faint" style="font-size:12px">秒 · 越講越長 = 越流利</span></div>${lineChart(lenPts,{color:"hsl(20 86% 54%)",empty:"完成口語挑戰後就會見到"})}</div>
+    <div class="card"><div class="sec-t"><h2>信心指數</h2><span class="faint" style="font-size:12px">1–5 · 每日反思</span></div>${lineChart(confPts,{max:5,color:"hsl(210 60% 45%)",empty:"完成幾日之後就會見到信心變化"})}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="sec-t"><h2>Filler words 頻率</h2><span class="faint" style="font-size:12px">每分鐘 um / like / actually 次數，越低越好</span></div>${lineChart(fillPts,{color:"hsl(356 60% 52%)",empty:"完成口語挑戰後就會見到"})}</div>
+  <div class="card" style="margin-top:16px"><div class="sec-t"><h2>程度評估紀錄</h2><a class="btn btn-sm" href="#/assess" id="pg-reassess">${icon("redo")} 重做評估</a></div>
+    ${S.assessments.length?`<table class="tbl"><thead><tr><th>日期</th><th>總分</th><th>程度</th><th>選擇題</th><th>語速</th></tr></thead><tbody>${S.assessments.map(a=>`<tr><td>${a.date}</td><td><b>${a.score}</b></td><td>${LV[a.level].name}</td><td>${a.correct}/10</td><td>${a.wpm?a.wpm+" wpm":"—"}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">未做過評估</div>`}
+    <p class="faint" style="font-size:12.5px;margin-top:10px">建議喺 Day 42（中期）同 Day 84（期末）重做評估，比較進步。</p></div>
+  <div class="card" style="margin-top:16px"><div class="sec-t"><h2>最近錄音文字紀錄</h2><span class="faint" style="font-size:12px">重溫自己講過嘅內容</span></div>
+    ${S.records.filter(r=>r.text).length?S.records.filter(r=>r.text).slice(-8).reverse().map(r=>`<div class="rec-item"><div class="row"><span class="chip ${r.type==="roleplay"?"acc":"pri"}">${r.day?"Day "+r.day:"評估"} · ${{talk:"口語挑戰",review:"每週演講",roleplay:"角色扮演",assess:"評估"}[r.type]||r.type}</span><span class="faint" style="font-size:12.5px">${r.date} · ${fmt(r.secs)} · ${r.wpm||0} wpm</span></div><p>${esc(r.text)}</p></div>`).join(""):`<div class="empty">仲未有錄音紀錄</div>`}</div>
+  <p class="foot">所有數據只儲存喺呢部裝置嘅瀏覽器。可以喺「設定」匯出備份。</p>`;
+}
+
+/* ========== phrasebook ========== */
+function viewPhrases(V){
+  const cur=currentDay();const maxW=Math.ceil(cur/7);
+  V.innerHTML=`<div class="course-head"><div><span class="eyebrow">Phrasebook</span><h1>實用句子詞庫</h1><p class="muted">已解鎖嘅週數入面所有句子，隨時重溫</p></div>
+  <label class="faint" style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="pb-all"> 顯示全部 12 週</label></div>
+  <input type="text" id="pb-q" placeholder="搜尋英文或中文，例如 meeting / 道歉 / deadline">
+  <div id="pb-list"></div>`;
+  const draw=()=>{
+    const q=$("#pb-q").value.trim().toLowerCase();const all=$("#pb-all").checked;
+    let html="";
+    WEEKS.forEach((W,wi)=>{
+      if(!all&&wi+1>maxW)return;
+      const items=W.d.flatMap(l=>l.p).filter(p=>!q||F(p[0]).toLowerCase().includes(q)||p[1].includes(q));
+      if(!items.length)return;
+      html+=`<div class="pb-week"><h3>Week ${wi+1} · ${esc(W.t)} ${esc(W.z)}</h3>${items.map(p=>{const sc=S.phrase[p[0]];return `<div class="pb-item"><button class="icon-btn" data-say="${esc(p[0])}">${icon("play")}</button><div class="t"><b>${esc(F(p[0]))}</b><span>${esc(F(p[1]))}</span></div>${sc!=null?`<span class="chip ${sc>=85?"ok":sc>=60?"warn":"bad"}">${sc}%</span>`:""}</div>`}).join("")}</div>`;
+    });
+    $("#pb-list").innerHTML=html||`<div class="empty">搵唔到相關句子</div>`;
+    $$("[data-say]",$("#pb-list")).forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  };
+  $("#pb-q").oninput=draw;$("#pb-all").onchange=draw;draw();
+}
+
+/* ========== settings ========== */
+function viewSettings(V){
+  V.innerHTML=`<div class="course-head"><div><span class="eyebrow">Settings</span><h1>設定</h1></div></div>
+  <div class="grid2">
+    <div class="card"><h2 style="font-size:17px;margin-bottom:14px">個人</h2>
+      <label class="field">稱呼<input type="text" id="st-name" value="${esc(S.name)}" placeholder="e.g. Ken"></label>
+      <label class="field" style="margin-top:14px">程度（影響目標講話長度同示範語速）<select id="st-level">${[1,2,3].map(l=>`<option value="${l}" ${S.level===l?"selected":""}>${LV[l].name} — 目標 ${fmt(LV[l].talk)}</option>`).join("")}</select></label>
+      <div class="row" style="margin-top:14px"><a class="btn btn-sm" href="#/assess" id="st-assess">${icon("redo")} 重做程度評估</a></div></div>
+    <div class="card"><h2 style="font-size:17px;margin-bottom:14px">語音</h2>
+      <label class="field">口音（示範朗讀同語音辨識）<select id="st-accent"><option value="en-US">美式 American</option><option value="en-GB">英式 British</option><option value="en-AU">澳洲 Australian</option><option value="en-CA">加拿大 Canadian</option></select></label>
+      <label class="field" style="margin-top:14px">語速微調：<span id="st-rv">${(+S.rateAdj>=0?"+":"")+(+S.rateAdj).toFixed(2)}</span><input type="range" id="st-rate" min="-0.3" max="0.3" step="0.05" value="${S.rateAdj}" style="width:100%;accent-color:hsl(174 62% 28%)"></label>
+      <div class="row" style="margin-top:10px"><button class="btn btn-sm" id="st-test">${icon("play")} 試聽</button><span class="faint" style="font-size:12.5px">${SR?"✓ 支援語音辨識":"✗ 唔支援語音辨識（建議用 Chrome/Edge）"}</span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-bottom:6px">數據</h2><p class="muted" style="font-size:14px">進度只儲存喺呢部裝置。換電腦/手機前可以匯出，再喺新裝置匯入。</p>
+    <div class="row" style="margin-top:14px"><button class="btn btn-sm" id="st-exp">匯出備份</button><label class="btn btn-sm" for="st-imp">匯入備份</label><input type="file" id="st-imp" accept="application/json" class="hidden"><button class="btn btn-sm btn-ghost" id="st-reset" style="color:var(--bad)">重設所有進度</button></div></div>
+  <div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-bottom:8px">使用貼士</h2>
+    <ul class="muted" style="font-size:14px;margin:0;padding-left:18px;line-height:1.9">
+      <li>每日固定時間做（例如返工車程後、食完晚飯），比一次過做好多課有效。</li>
+      <li>戴耳機練習，語音辨識會準確好多。</li>
+      <li>辨識唔到唔代表你講錯 —— 但如果成日某個字辨識唔到，就值得留意發音。</li>
+      <li>返工時試吓真係用當日學到嘅一句，學得最快！</li>
+    </ul></div>`;
+  $("#st-accent").value=S.accent;
+  $("#st-name").oninput=e=>{S.name=e.target.value.trim();save()};
+  $("#st-level").onchange=e=>{S.level=+e.target.value;save();toast("程度已更新為 "+LV[S.level].name)};
+  $("#st-accent").onchange=e=>{S.accent=e.target.value;save()};
+  $("#st-rate").oninput=e=>{S.rateAdj=+e.target.value;save();$("#st-rv").textContent=(S.rateAdj>=0?"+":"")+S.rateAdj.toFixed(2)};
+  $("#st-test").onclick=()=>speak("Hi, I'm "+nm()+". Let's touch base after the meeting.");
+  $("#st-exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="speakup-it-backup-"+ymd()+".json";a.click()};
+  $("#st-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object"||!("days" in d))throw 0;S=Object.assign(defState(),d);save();toast("匯入成功");route()}catch(x){toast("檔案格式唔啱")}})};
+  $("#st-reset").onclick=()=>{if(confirm("確定刪除所有進度？呢個動作冇得還原。")){S=defState();save();location.hash="#/";route()}};
+}
+
+route();
+</script>
+</body>
+</html>
